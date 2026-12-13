@@ -1,0 +1,34 @@
+{
+ "name": "rj-fpnet",
+ "kind": "gpu",
+ "cores": 64,
+ "gpu_mem_gib": 2,
+ "needs": [],
+ "cmd": [
+  "python",
+  "run.py",
+  "--trainset",
+  "{INPUTS}/casmi26-rejudge-trainset",
+  "--fold-safe",
+  "{INPUTS}/casmi26-fold-safe-fpnet",
+  "--assets",
+  "{INPUTS}/casmi26-attributed-v4g-reproduction-assets",
+  "--out",
+  "{OUT}",
+  "--limit",
+  "0",
+  "--device",
+  "cuda",
+  "--n-keep",
+  "120"
+ ],
+ "inputs": [
+  "your-username/casmi26-rejudge-trainset",
+  "dmitriigluzdov/casmi26-fold-safe-fpnet",
+  "dmitriigluzdov/casmi26-attributed-v4g-reproduction-assets"
+ ],
+ "upload": "your-username/casmi26-rejudge-fpnet",
+ "upload_every_min": 0,
+ "priority": 90,
+ "stop_by": null
+}

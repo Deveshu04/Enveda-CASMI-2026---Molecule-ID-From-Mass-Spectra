@@ -1,0 +1,43 @@
+{
+ "name": "rj-ice",
+ "kind": "gpu",
+ "cores": 8,
+ "gpu_mem_gib": 11.5,
+ "needs": [
+  "rj-fpnet"
+ ],
+ "cmd": [
+  "python",
+  "sim_job.py",
+  "--sim",
+  "ice",
+  "--items",
+  "{ROOT}/runs/rj-fpnet/items.json",
+  "--assets",
+  "{INPUTS}/casmi26-attributed-v4g-reproduction-assets",
+  "--site",
+  "{SITE}",
+  "--out",
+  "{OUT}",
+  "--procs",
+  "2",
+  "--shards-per-proc",
+  "8",
+  "--device",
+  "cuda",
+  "--limit",
+  "0",
+  "--margin-s",
+  "300"
+ ],
+ "inputs": [
+  "dmitriigluzdov/casmi26-attributed-v4g-reproduction-assets"
+ ],
+ "env": {
+  "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True"
+ },
+ "upload": "your-username/casmi26-rejudge-ice",
+ "upload_every_min": 60,
+ "priority": 80,
+ "stop_by": null
+}

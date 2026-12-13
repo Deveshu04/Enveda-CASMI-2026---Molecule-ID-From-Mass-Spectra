@@ -1,0 +1,40 @@
+{
+ "name": "rj-gl",
+ "kind": "gpu",
+ "cores": 8,
+ "gpu_mem_gib": 2,
+ "needs": [
+  "rj-fpnet"
+ ],
+ "cmd": [
+  "python",
+  "sim_job.py",
+  "--sim",
+  "gl",
+  "--items",
+  "{ROOT}/runs/rj-fpnet/items.json",
+  "--assets",
+  "{INPUTS}/casmi26-attributed-v4g-reproduction-assets",
+  "--site",
+  "{SITE}",
+  "--out",
+  "{OUT}",
+  "--procs",
+  "2",
+  "--shards-per-proc",
+  "8",
+  "--device",
+  "cuda",
+  "--limit",
+  "0",
+  "--margin-s",
+  "300"
+ ],
+ "inputs": [
+  "dmitriigluzdov/casmi26-attributed-v4g-reproduction-assets"
+ ],
+ "upload": "your-username/casmi26-rejudge-gl",
+ "upload_every_min": 60,
+ "priority": 70,
+ "stop_by": null
+}

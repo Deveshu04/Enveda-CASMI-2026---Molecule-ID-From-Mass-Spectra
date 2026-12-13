@@ -1,0 +1,42 @@
+{
+ "name": "rj-cssm",
+ "kind": "cpu",
+ "cores": 8,
+ "needs": [
+  "rj-fpnet"
+ ],
+ "cmd": [
+  "python",
+  "run.py",
+  "--items",
+  "{ROOT}/runs/rj-fpnet/items.json",
+  "--trainset",
+  "{INPUTS}/casmi26-rejudge-trainset",
+  "--cssm",
+  "{INPUTS}/casmi26-cssm-oof-f0",
+  "{INPUTS}/casmi26-cssm-oof-f1",
+  "{INPUTS}/casmi26-cssm-oof-f2",
+  "{INPUTS}/casmi26-cssm-oof-f3",
+  "{INPUTS}/casmi26-cssm-oof-f4",
+  "--out",
+  "{OUT}",
+  "--limit",
+  "0",
+  "--device",
+  "cpu",
+  "--check",
+  "5"
+ ],
+ "inputs": [
+  "your-username/casmi26-rejudge-trainset",
+  "your-username/casmi26-cssm-oof-f0",
+  "your-username/casmi26-cssm-oof-f1",
+  "your-username/casmi26-cssm-oof-f2",
+  "your-username/casmi26-cssm-oof-f3",
+  "your-username/casmi26-cssm-oof-f4"
+ ],
+ "upload": "your-username/casmi26-rejudge-cssm",
+ "upload_every_min": 0,
+ "priority": 60,
+ "stop_by": null
+}
