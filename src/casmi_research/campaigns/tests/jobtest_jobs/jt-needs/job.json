@@ -1,0 +1,10 @@
+{
+ "name": "jt-needs",
+ "kind": "gpu",
+ "gpu_mem_gib": 2,
+ "cores": 2,
+ "needs": ["jt-trivial"],
+ "inputs": [],
+ "upload": null,
+ "cmd": ["python", "check.py", "--out", "{OUT}", "--need", "{ROOT}/runs/jt-trivial", "--sleep", "100000", "--children", "1"]
+}

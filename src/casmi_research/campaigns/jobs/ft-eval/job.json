@@ -1,0 +1,12 @@
+{
+ "name": "ft-eval",
+ "kind": "cpu",
+ "cores": 96,
+ "needs": ["ft-train"],
+ "cmd": ["python", "eval.py", "--ckpt", "{ROOT}/runs/ft-train/pkg/ckpt/inten.pt", "--base-pkg", "{PKG}", "--site", "{SITE}", "--bundle", "{BUNDLE}", "--out", "{OUT}", "--threads", "2"],
+ "inputs": [],
+ "upload": "your-username/casmi26-iceberg-ft-eval",
+ "upload_every_min": 0,
+ "priority": 80,
+ "stop_by": null
+}

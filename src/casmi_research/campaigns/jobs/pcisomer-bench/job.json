@@ -1,0 +1,19 @@
+{
+ "name": "pcisomer-bench",
+ "kind": "cpu",
+ "cores": 4,
+ "needs": [
+  "pcisomer-sim"
+ ],
+ "cmd": [
+  "python",
+  "bench.py"
+ ],
+ "inputs": [
+  "your-username/casmi26-pcisomer-inputs"
+ ],
+ "upload": "your-username/casmi26-pcisomer-bench",
+ "upload_every_min": 0,
+ "priority": 60,
+ "stop_by": null
+}

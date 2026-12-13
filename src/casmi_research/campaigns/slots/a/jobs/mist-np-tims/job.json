@@ -1,0 +1,40 @@
+{
+ "name": "mist-np-tims",
+ "kind": "gpu",
+ "cores": 16,
+ "gpu_mem_gib": 8,
+ "needs": [
+  "mist-prep"
+ ],
+ "cmd": [
+  "python",
+  "train.py",
+  "--init",
+  "msg",
+  "--variant",
+  "tims",
+  "--mistaug",
+  "{INPUTS}/casmi26-mist-aug",
+  "--prep",
+  "{ROOT}/runs/mist-prep",
+  "--replay",
+  "data/compact/msg",
+  "--out",
+  "{OUT}",
+  "--minutes",
+  "960",
+  "--real-batch",
+  "96",
+  "--tims-weight",
+  "3",
+  "--np-batch",
+  "128"
+ ],
+ "inputs": [
+  "your-username/casmi26-mist-aug"
+ ],
+ "upload": "your-username/casmi26-mist-np-tims",
+ "upload_every_min": 60,
+ "priority": 89,
+ "stop_by": "05:00"
+}

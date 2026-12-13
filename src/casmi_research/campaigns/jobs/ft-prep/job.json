@@ -1,0 +1,12 @@
+{
+ "name": "ft-prep",
+ "kind": "cpu",
+ "cores": 160,
+ "needs": [],
+ "cmd": ["python", "prep.py", "--pkg", "{PKG}", "--site", "{SITE}", "--data", "{INPUTS}/casmi26-ft-data", "--out", "{OUT}", "--threads", "2", "--minutes", "150"],
+ "inputs": ["your-username/casmi26-ft-data"],
+ "upload": "your-username/casmi26-ft-dags",
+ "upload_every_min": 0,
+ "priority": 90,
+ "stop_by": null
+}

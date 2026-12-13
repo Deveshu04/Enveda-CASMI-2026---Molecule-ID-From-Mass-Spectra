@@ -1,0 +1,30 @@
+{
+ "name": "dress-gpu",
+ "kind": "gpu",
+ "cores": 4,
+ "cores_min": 2,
+ "gpu_mem_gib": 6,
+ "gpu_optional": true,
+ "needs": [],
+ "priority": 1,
+ "inputs": [],
+ "upload": null,
+ "cmd": [
+  "python",
+  "{BUNDLE}/campaign/simulate.py",
+  "--structures",
+  "{JOBS}/dress-gpu/structures.csv",
+  "--shard-size",
+  "16",
+  "--threads",
+  "1",
+  "--cpu-bs",
+  "16",
+  "--gpu-workers",
+  "1",
+  "--gpu-bs",
+  "32",
+  "--gpu-threads",
+  "2"
+ ]
+}

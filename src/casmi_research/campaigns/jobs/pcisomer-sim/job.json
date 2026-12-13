@@ -1,0 +1,36 @@
+{
+ "name": "pcisomer-sim",
+ "kind": "gpu",
+ "cores": 200,
+ "cores_min": 6,
+ "gpu_mem_gib": 9,
+ "gpu_optional": true,
+ "needs": [],
+ "cmd": [
+  "python",
+  "{BUNDLE}/campaign/simulate.py",
+  "--structures",
+  "{INPUTS}/casmi26-pcisomer-inputs/structures.csv",
+  "--shard-size",
+  "100",
+  "--threads",
+  "1",
+  "--cpu-bs",
+  "48",
+  "--gpu-workers",
+  "2",
+  "--gpu-bs",
+  "32",
+  "--gpu-threads",
+  "2",
+  "--yield-grace-min",
+  "3"
+ ],
+ "inputs": [
+  "your-username/casmi26-pcisomer-inputs"
+ ],
+ "upload": "your-username/casmi26-pcisomer-spectra",
+ "upload_every_min": 60,
+ "priority": 50,
+ "stop_by": null
+}

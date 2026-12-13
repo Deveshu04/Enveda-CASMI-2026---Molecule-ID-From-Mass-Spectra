@@ -1,0 +1,33 @@
+{
+ "name": "oof-eval",
+ "kind": "cpu",
+ "cores": 64,
+ "needs": [
+  "cssm-oof-f0",
+  "cssm-oof-f1",
+  "cssm-oof-f2",
+  "cssm-oof-f3",
+  "cssm-oof-f4",
+  "gl-pcisomer"
+ ],
+ "cmd": [
+  "python",
+  "oof_eval.py",
+  "--root",
+  "{ROOT}",
+  "--folds",
+  "{INPUTS}/casmi26-folds",
+  "--pcisomer",
+  "{INPUTS}/casmi26-pcisomer-inputs",
+  "--out",
+  "{OUT}"
+ ],
+ "inputs": [
+  "your-username/casmi26-folds",
+  "your-username/casmi26-pcisomer-inputs"
+ ],
+ "upload": "your-username/casmi26-cssm-oof-eval",
+ "upload_every_min": 0,
+ "priority": 60,
+ "stop_by": null
+}

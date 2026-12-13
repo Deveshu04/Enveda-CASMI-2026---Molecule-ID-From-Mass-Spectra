@@ -1,0 +1,35 @@
+{
+ "name": "gl-pcisomer",
+ "kind": "gpu",
+ "cores": 16,
+ "gpu_mem_gib": 6,
+ "needs": [],
+ "cmd": [
+  "python",
+  "run.py",
+  "--glpkg",
+  "{INPUTS}/casmi26-glacier",
+  "--site",
+  "{SITE}",
+  "--inputs",
+  "{INPUTS}/casmi26-pcisomer-inputs",
+  "--out",
+  "{OUT}",
+  "--gpu-workers",
+  "2",
+  "--loaders",
+  "6",
+  "--bs",
+  "32",
+  "--shard-size",
+  "1000"
+ ],
+ "inputs": [
+  "your-username/casmi26-pcisomer-inputs",
+  "ahmedberatozer/casmi26-glacier"
+ ],
+ "upload": "your-username/casmi26-gl-pcisomer",
+ "upload_every_min": 60,
+ "priority": 80,
+ "stop_by": null
+}

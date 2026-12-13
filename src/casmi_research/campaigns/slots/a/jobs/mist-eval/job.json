@@ -1,0 +1,38 @@
+{
+ "name": "mist-eval",
+ "kind": "cpu",
+ "cores": 64,
+ "needs": [
+  "mist-np-clean",
+  "mist-np-tims"
+ ],
+ "cmd": [
+  "python",
+  "eval.py",
+  "--mistaug",
+  "{INPUTS}/casmi26-mist-aug",
+  "--real",
+  "{INPUTS}/casmi26-mist-npreal",
+  "--pcisomer",
+  "{INPUTS}/casmi26-pcisomer-inputs",
+  "--adapted",
+  "clean={ROOT}/runs/mist-np-clean/mist_np_clean.ckpt",
+  "--adapted",
+  "tims={ROOT}/runs/mist-np-tims/mist_np_tims.ckpt",
+  "--init",
+  "msg",
+  "--mode",
+  "spec",
+  "--out",
+  "{OUT}"
+ ],
+ "inputs": [
+  "your-username/casmi26-mist-aug",
+  "your-username/casmi26-mist-npreal",
+  "your-username/casmi26-pcisomer-inputs"
+ ],
+ "upload": "your-username/casmi26-mist-np-eval",
+ "upload_every_min": 0,
+ "priority": 85,
+ "stop_by": null
+}

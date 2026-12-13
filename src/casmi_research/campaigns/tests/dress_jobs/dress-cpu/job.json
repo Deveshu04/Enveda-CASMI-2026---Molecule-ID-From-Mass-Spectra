@@ -1,0 +1,22 @@
+{
+ "name": "dress-cpu",
+ "kind": "cpu",
+ "cores": 2,
+ "needs": [],
+ "priority": 5,
+ "inputs": [],
+ "upload": "your-username/casmi26-dress-out",
+ "upload_every_min": 3,
+ "cmd": [
+  "python",
+  "{BUNDLE}/campaign/simulate.py",
+  "--structures",
+  "{JOBS}/dress-cpu/structures.csv",
+  "--shard-size",
+  "4",
+  "--threads",
+  "1",
+  "--cpu-bs",
+  "16"
+ ]
+}

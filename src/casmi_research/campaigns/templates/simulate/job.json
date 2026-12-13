@@ -1,0 +1,30 @@
+{
+ "name": "sim-CHANGE-ME",
+ "kind": "gpu",
+ "cores": 120,
+ "cores_min": 16,
+ "gpu_mem_gib": 12,
+ "gpu_optional": true,
+ "needs": [],
+ "cmd": [
+  "python",
+  "{BUNDLE}/campaign/simulate.py",
+  "--structures",
+  "{INPUTS}/CHANGE-ME/structures.csv",
+  "--shard-size",
+  "100",
+  "--threads",
+  "1",
+  "--gpu-workers",
+  "3",
+  "--gpu-bs",
+  "32"
+ ],
+ "inputs": [
+  "your-username/CHANGE-ME"
+ ],
+ "upload": "your-username/CHANGE-ME-spectra",
+ "upload_every_min": 60,
+ "priority": 20,
+ "stop_by": null
+}

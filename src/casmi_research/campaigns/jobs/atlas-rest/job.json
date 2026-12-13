@@ -1,0 +1,41 @@
+{
+ "name": "atlas-rest",
+ "kind": "gpu",
+ "cores": 160,
+ "cores_min": 8,
+ "gpu_mem_gib": 10,
+ "gpu_optional": true,
+ "needs": [],
+ "cmd": [
+  "python",
+  "{BUNDLE}/campaign/simulate.py",
+  "--structures",
+  "{BUNDLE}/structures.csv",
+  "--restore",
+  "{INPUTS}/casmi26-iceberg-atlas",
+  "--restore-min",
+  "206",
+  "--shard-size",
+  "500",
+  "--threads",
+  "1",
+  "--cpu-bs",
+  "48",
+  "--gpu-workers",
+  "2",
+  "--gpu-bs",
+  "32",
+  "--gpu-threads",
+  "2",
+  "--manifest",
+  "--yield-grace-min",
+  "5"
+ ],
+ "inputs": [
+  "your-username/casmi26-iceberg-atlas"
+ ],
+ "upload": "your-username/casmi26-iceberg-atlas",
+ "upload_every_min": 45,
+ "priority": 10,
+ "stop_by": null
+}

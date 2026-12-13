@@ -1,0 +1,14 @@
+{
+ "name": "ft-train",
+ "kind": "gpu",
+ "cores": 16,
+ "gpu_mem_gib": 8,
+ "needs": ["ft-prep"],
+ "cmd": ["python", "train.py", "--pkg", "{PKG}", "--site", "{SITE}", "--data", "{INPUTS}/casmi26-ft-data", "--dags", "{ROOT}/runs/ft-prep/dags", "--out", "{OUT}",
+         "--stock-wheels", "{BUNDLE}/rdkit", "--minutes", "480", "--bs", "32", "--lr", "1e-4", "--epoch-samples", "100000", "--patience", "3"],
+ "inputs": ["your-username/casmi26-ft-data"],
+ "upload": "your-username/casmi26-iceberg-ft",
+ "upload_every_min": 120,
+ "priority": 90,
+ "stop_by": null
+}

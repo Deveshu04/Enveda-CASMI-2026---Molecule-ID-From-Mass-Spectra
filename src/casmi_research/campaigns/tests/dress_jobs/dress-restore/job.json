@@ -1,0 +1,29 @@
+{
+ "name": "dress-restore",
+ "kind": "cpu",
+ "cores": 1,
+ "needs": [],
+ "priority": 4,
+ "inputs": [
+  "your-username/casmi26-iceberg-atlas"
+ ],
+ "upload": "your-username/casmi26-dress-atlas",
+ "upload_every_min": 4,
+ "cmd": [
+  "python",
+  "{BUNDLE}/campaign/simulate.py",
+  "--structures",
+  "{BUNDLE}/structures.csv",
+  "--restore",
+  "{INPUTS}/casmi26-iceberg-atlas",
+  "--restore-min",
+  "206",
+  "--shard-size",
+  "500",
+  "--threads",
+  "1",
+  "--cpu-bs",
+  "48",
+  "--manifest"
+ ]
+}

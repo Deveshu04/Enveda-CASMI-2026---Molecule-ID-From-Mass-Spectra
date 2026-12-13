@@ -1,0 +1,35 @@
+{
+ "name": "mist-prep",
+ "kind": "cpu",
+ "cores": 100,
+ "needs": [],
+ "cmd": [
+  "python",
+  "prep.py",
+  "--atlas",
+  "{INPUTS}/casmi26-glacier-np-atlas",
+  "--folds",
+  "{INPUTS}/casmi26-folds",
+  "--decoys",
+  "{INPUTS}/casmi26-mist-decoyset",
+  "--real",
+  "{INPUTS}/casmi26-mist-npreal",
+  "--mistaug",
+  "{INPUTS}/casmi26-mist-aug",
+  "--mode",
+  "spec",
+  "--out",
+  "{OUT}"
+ ],
+ "inputs": [
+  "your-username/casmi26-glacier-np-atlas",
+  "your-username/casmi26-folds",
+  "your-username/casmi26-mist-decoyset",
+  "your-username/casmi26-mist-npreal",
+  "your-username/casmi26-mist-aug"
+ ],
+ "upload": null,
+ "upload_every_min": 0,
+ "priority": 95,
+ "stop_by": null
+}

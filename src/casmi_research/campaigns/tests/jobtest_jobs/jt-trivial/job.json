@@ -1,0 +1,10 @@
+{
+ "name": "jt-trivial",
+ "kind": "cpu",
+ "cores": 8,
+ "needs": [],
+ "inputs": ["your-username/casmi26-a100-control"],
+ "upload": null,
+ "cmd": ["python", "check.py", "--out", "{OUT}", "--input", "{INPUTS}/casmi26-a100-control", "--sleep", "100000"],
+ "env": {"JT_FLAG": "from-job-json"}
+}

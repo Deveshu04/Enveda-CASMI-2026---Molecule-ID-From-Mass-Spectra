@@ -1,0 +1,34 @@
+{
+ "name": "mist-np-clean",
+ "kind": "gpu",
+ "cores": 16,
+ "gpu_mem_gib": 8,
+ "needs": [
+  "mist-prep"
+ ],
+ "cmd": [
+  "python",
+  "train.py",
+  "--init",
+  "msg",
+  "--variant",
+  "clean",
+  "--mistaug",
+  "{INPUTS}/casmi26-mist-aug",
+  "--prep",
+  "{ROOT}/runs/mist-prep",
+  "--replay",
+  "data/compact/msg",
+  "--out",
+  "{OUT}",
+  "--minutes",
+  "960"
+ ],
+ "inputs": [
+  "your-username/casmi26-mist-aug"
+ ],
+ "upload": "your-username/casmi26-mist-np-clean",
+ "upload_every_min": 60,
+ "priority": 90,
+ "stop_by": "05:00"
+}
