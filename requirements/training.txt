@@ -1,0 +1,7 @@
+numpy
+pandas
+scipy
+pyarrow
+lightgbm
+rdkit==2026.3.3
+torch

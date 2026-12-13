@@ -1,0 +1,12 @@
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.hygiene-local
+data/
+runs/
+*.parquet
+*.pt
+*.npz
+*.npy
+*.pkl
+*.zip

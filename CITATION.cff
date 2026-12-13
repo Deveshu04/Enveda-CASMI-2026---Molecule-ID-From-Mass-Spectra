@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Isomer-aware structure identification from tandem mass spectra (CASMI 2026)"
+authors:
+  - family-names: Pathak
+    given-names: Deveshu
+version: 1.0.0
+date-released: 2026-12-13
+license: MIT
+repository-code: "https://github.com/Deveshu04/Enveda-CASMI-2026---Molecule-ID-From-Mass-Spectra"
+keywords:
+  - mass spectrometry
+  - MS/MS
+  - structure elucidation
+  - natural products
+  - contrastive learning
+  - isomer ranking
+abstract: >-
+  Methods and measurements for identifying the 2D structure of small molecules from their tandem mass spectra in the
+  CASMI 2026 challenge: retrieval with learned re-ranking, contrastive spectrum-structure encoders, re-scoring of
+  same-formula isomers with spectrum simulators, an isomer re-judge ranker, and a benchmark on molecules unseen by the
+  scoring models.
