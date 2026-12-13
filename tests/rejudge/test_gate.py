@@ -328,18 +328,32 @@ def test_prep_loop_stops_at_deadline_and_orders_smallest_window_first(tmp):
     assert a0['status'] == 'skipped: deadline during prep' and a0['molecules_judged'] == 0, a0
     assert (tmp / 'submission.csv').read_bytes() == before
 
-    # Case B: prep stops after 1 molecule; smallest window (m_ok) must be the 1 prepared & fired
+    # Case B: prep stops after 1 molecule; smallest window (m_ok) must be the 1 prepared & fired. The cell reads a clock
+    # that advances only inside the slowed fingerprint step, so the outcome does not depend on the machine's speed.
     write_csv(tmp / 'submission.csv', base_lists)
+
+    class Clock:
+        def __init__(self):
+            self.now = time.time()
+
+        def time(self):
+            return self.now
+
+        def __getattr__(self, name):
+            return getattr(time, name)
+
+    clock = Clock()
+
     def slow_first_logits(*a, **k):
-        time.sleep(1.25)
+        clock.now += 1.4
         return orig_logits(*a, **k)
 
-    RF.fpnet_logits = slow_first_logits
+    RF.fpnet_logits, RC.time = slow_first_logits, clock
     try:
-        a1 = rejudge_lists(tmp, deadline=time.time() + 1.5, mode='apply', cut='95', variant='nosim',
+        a1 = rejudge_lists(tmp, deadline=clock.now + 1.5, mode='apply', cut='95', variant='nosim',
                            inputs=str(inp), comp=str(comp), is_rerun=True, tier_a=tier_a, keyer=RC._key14, log=lambda *x: None)
     finally:
-        RF.fpnet_logits = orig_logits
+        RF.fpnet_logits, RC.time = orig_logits, time
     assert a1['status'] == 'ok' and a1['molecules_judged'] == 1 and a1['firings'] == 1, a1
     assert a1['firings_detail'][0]['mid'] == 'm_ok'
     got = pd.read_csv(tmp / 'submission.csv', dtype=str).set_index('molecule_id').smiles.to_dict()
