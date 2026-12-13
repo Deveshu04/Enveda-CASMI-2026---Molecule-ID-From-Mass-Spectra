@@ -1,0 +1,53 @@
+# 1. Problem and evaluation
+
+## Task
+
+Given the tandem mass spectra (MS/MS) of one small molecule, return up to 25 candidate 2D structures as SMILES, best first.
+The molecules come from complex biological extracts, mostly natural products, and many have never been described before.
+This is the CASMI 2026 challenge [[Healey2026]](references.md#healey2026), which revives the Critical Assessment of Small
+Molecule Identification [[Schymanski2013]](references.md#schymanski2013).
+
+## Data
+
+All data is the challenge data, licensed by Enveda for non-commercial and academic use; none of it is in this repository.
+
+| Set | Instrument | Chemistry | Use here |
+|---|---|---|---|
+| `enveda-180` (about 183,000 structures) | timsTOF, as the test set | mostly synthetic screening compounds | training, held-out validation |
+| public spectral libraries (MassBank, MoNA, MS-DIAL, RIKEN, Pluskal, Spectraverse) | Orbitrap, QTOF | includes natural products | training, library search |
+| `enveda-np-examples` (250 structures) | timsTOF | natural products | the one set that matches the test set on both instrument and chemistry |
+| hidden test set | timsTOF | natural products, known and novel | evaluation only |
+
+Properties of the hidden test set, from the challenge description and our own measurements: about 400 molecules and about
+1,500 spectra (1 to 16 per molecule), neutral masses 157 to 1,159 Da (median 348), ten adduct types including
+`[M-2H2O+H]+` and `[M-H2O-H]-`. The challenge describes three kinds of molecule: (1) structures with public reference
+spectra, (2) structures in PubChem [[Kim2023]](references.md#kim2023) or COCONUT [[Sorokina2021]](references.md#sorokina2021)
+without public spectra, and (3) structures in neither database. Their mix is not disclosed.
+
+## Metric
+
+Mean reciprocal rank at 25:
+
+    MRR@25 = (1/U) Σ_u 1 / rank_u
+
+where `rank_u` is the position of the first correct structure in the list for molecule `u`, and a molecule scores 0 when no
+listed structure is correct. A prediction is correct when the first block of its InChIKey (the InChIKey14, which ignores
+stereochemistry) equals that of the answer after RDKit [[RDKit]](references.md#rdkit) tautomer canonicalisation.
+
+## How results were measured
+
+Every score in this repository labelled "hidden test set" is MRR@25 of a complete notebook run on the challenge's hidden test
+set. During development only a fixed part of that set was scored, about 130 of the about 400 molecules, so one molecule
+moved to rank 1 changes a score by about 0.008, and a difference of 0.001 to 0.003 is within the noise of a single molecule
+changing rank. Scores on the full set are added to `results/` when they are released.
+
+On the scored part, our best lists held the correct structure at rank 1 for about 62, at rank 2 for about 8, and nowhere in
+the list for about 50 of every 127 molecules. Two consequences shape most of the work that follows:
+
+- A rule that swaps rank 1 and rank 2 must be right about eight times for every time it is wrong to gain anything.
+- The largest share of the remaining error is structures absent from every list, which only better candidate generation can
+  reach.
+
+Offline measurements use held-out training molecules: `enveda-np-examples` for natural products on the test instrument, and
+folds of structure clusters (Section 3) or a 1-in-40 InChIKey split for the rest. Each document states which set a number
+comes from.
