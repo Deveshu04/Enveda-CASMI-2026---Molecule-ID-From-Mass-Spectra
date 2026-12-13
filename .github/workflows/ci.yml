@@ -13,12 +13,16 @@ jobs:
     timeout-minutes: 30
     steps:
       - name: Check out
-        # a plain clone: the repository uses SHA-256 object IDs, which actions/checkout does not fetch
+        # the exact commit of this run, fetched by hand: the repository uses SHA-256 object IDs, which actions/checkout does
+        # not fetch; the token is passed to this one fetch only and is not stored in the git config
         env:
           TOKEN: ${{ github.token }}
         run: |
-          branch="${GITHUB_HEAD_REF:-$GITHUB_REF_NAME}"
-          git clone --depth 1 --branch "$branch" "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" .
+          git init -q --object-format=sha256 .
+          git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
+          auth=$(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)
+          git -c http.extraheader="AUTHORIZATION: basic ${auth}" fetch -q --depth 1 origin "$GITHUB_SHA"
+          git checkout -q FETCH_HEAD
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
