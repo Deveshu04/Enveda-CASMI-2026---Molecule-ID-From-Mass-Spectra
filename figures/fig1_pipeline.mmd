@@ -1,0 +1,15 @@
+flowchart LR
+    S["MS/MS spectra<br/>precursor m/z, adduct"] --> C["Candidate structures<br/>spectral libraries, PubChem,<br/>natural-product databases"]
+    C --> E["Evidence per candidate<br/>library match, neural scorers,<br/>documentation prior"]
+    S --> E
+    E --> F["Fusion and ranking<br/>top 25 structures"]
+    F --> R["Ranked list<br/>MRR@25"]
+    O1["Contrastive spectrum-structure<br/>encoders: CSSM, FPNet, MIST"] -.-> E
+    O2["Simulator re-scoring of<br/>same-formula isomers:<br/>ICEBERG, GLACIER"] -.-> E
+    O3["Same-formula overlay<br/>for unseen structures"] -.-> F
+    O4["Isomer swap rules and<br/>isomer re-judge ranker"] -.-> R
+    O5["PubChem-isomer insertion"] -.-> F
+    classDef ours fill:#257de0,stroke:#1757ac,color:#ffffff
+    classDef base fill:#ffffff,stroke:#c2c2c2,color:#191919
+    class O1,O2,O3,O4,O5 ours
+    class S,C,E,F,R base
