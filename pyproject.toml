@@ -11,6 +11,20 @@ readme = "README.md"
 line-length = 130
 target-version = "py312"
 
+[tool.ruff.lint]
+select = ["E9", "F"]
+
+[tool.ruff.lint.per-file-ignores]
+# notebook cells run in one shared namespace, after the cells of the notebook they are appended to
+"**/cells/**" = ["F401", "F811", "F821", "F841", "E402"]
+"src/casmi_research/benchmark/scoring_region.py" = ["F401", "F811", "F821", "F841", "E402"]
+# trainers that share their model code with a copied `common.py` in each A100 job folder
+"**/train_cssm.py" = ["F403", "F405"]
+"**/train_fwd.py" = ["F403", "F405"]
+"**/oof_eval.py" = ["F403", "F405"]
+# ablations that execute ranker_cv.py's setup before their own lines
+"src/casmi_research/baseline/analysis/doc_*.py" = ["F821"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-p no:cacheprovider"

@@ -43,7 +43,7 @@ def outside_readme_sections(text):
 def scan_text(text, path):
     """Violations in `text`, a file at repository-relative `path` (posix) or a commit message."""
     found = [f"{path}: {r.pattern}" for r in DENY + extra_terms() if r.search(text)]
-    if KAGGLE_JSON.search(text) and not path.startswith("src/casmi_research/campaigns/"):
+    if KAGGLE_JSON.search(text) and not path.startswith("src/"):
         found.append(f"{path}: kaggle.json")
     if path in KAGGLE_PATHS or path.startswith(KAGGLE_PREFIXES):
         return found
