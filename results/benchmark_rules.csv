@@ -1,0 +1,37 @@
+subset,rule,n,top1,net,net_lo,net_hi,h,f
+all,"neural4, production weights",1082,0.278,0.02,-0.04,0.06,0.013,0.0012
+all,"neural4, all agree",1082,0.278,0.02,-0.04,0.06,0.013,0.0012
+all,"neural4, fitted",1082,0.287,0.02,-0.03,0.06,0.012,0.0009
+all,"neural4 + CSSM, fitted",1082,0.31,0.04,-0.03,0.1,0.025,0.0018
+all,"neural4 + CSSM + FPNet, fitted",1082,0.321,0.12,0.05,0.18,0.045,0.0018
+all,"six, production weights",1082,0.434,-0.04,-0.15,0.05,0.025,0.0044
+all,"six, neural agree",1082,0.434,-0.1,-0.27,0.07,0.074,0.0127
+all,"six, fitted",1082,0.452,-0.04,-0.14,0.05,0.025,0.0044
+all,"six + CSSM, fitted",1082,0.431,-0.03,-0.13,0.07,0.031,0.0049
+enveda-all,"neural4, production weights",208,0.538,0.77,0.33,1.13,0.267,0.0096
+enveda-all,"neural4, all agree",208,0.538,0.76,0.33,1.13,0.284,0.012
+enveda-all,"neural4, fitted",208,0.538,0.44,-0.1,0.91,0.249,0.018
+enveda-all,"neural4 + CSSM, fitted",208,0.558,0.56,0.03,1.06,0.298,0.0204
+enveda-all,"neural4 + CSSM + FPNet, fitted",208,0.519,0.5,-0.01,0.97,0.282,0.0204
+enveda-all,"six, production weights",208,0.644,1.04,0.58,1.42,0.352,0.012
+enveda-all,"six, neural agree",208,0.644,1.19,0.82,1.5,0.344,0.006
+enveda-all,"six, fitted",208,0.659,1.19,0.77,1.56,0.392,0.012
+enveda-all,"six + CSSM, fitted",208,0.649,1.38,1.01,1.7,0.4,0.0072
+enveda-np-examples,"neural4, production weights",96,0.26,-0.45,-1.25,0.22,0.049,0.0208
+enveda-np-examples,"neural4, all agree",96,0.26,-0.16,-0.78,0.24,0.042,0.0104
+enveda-np-examples,"neural4, fitted",96,0.271,-0.17,-0.8,0.23,0.039,0.0104
+enveda-np-examples,"neural4 + CSSM, fitted",96,0.292,-0.1,-0.72,0.35,0.076,0.013
+enveda-np-examples,"neural4 + CSSM + FPNet, fitted",96,0.219,-0.06,-0.72,0.48,0.107,0.0156
+enveda-np-examples,"six, production weights",96,0.479,0.22,-0.47,0.76,0.177,0.0156
+enveda-np-examples,"six, neural agree",96,0.479,0.27,-0.38,0.79,0.169,0.013
+enveda-np-examples,"six, fitted",96,0.646,0.56,-0.34,1.31,0.362,0.0286
+enveda-np-examples,"six + CSSM, fitted",96,0.615,0.78,0.02,1.4,0.357,0.0208
+public-libraries,"neural4, production weights",874,0.216,0.0,-0.05,0.05,0.01,0.0011
+public-libraries,"neural4, all agree",874,0.216,0.0,-0.05,0.05,0.01,0.0011
+public-libraries,"neural4, fitted",874,0.224,0.03,0.01,0.05,0.007,0.0
+public-libraries,"neural4 + CSSM, fitted",874,0.252,-0.01,-0.1,0.07,0.017,0.0026
+public-libraries,"neural4 + CSSM + FPNet, fitted",874,0.285,0.14,0.07,0.21,0.049,0.0017
+public-libraries,"six, production weights",874,0.384,-0.07,-0.17,0.02,0.01,0.0034
+public-libraries,"six, neural agree",874,0.384,-0.07,-0.17,0.02,0.01,0.0034
+public-libraries,"six, fitted",874,0.407,-0.06,-0.16,0.02,0.009,0.0031
+public-libraries,"six + CSSM, fitted",874,0.389,-0.08,-0.17,0.01,0.007,0.0034
