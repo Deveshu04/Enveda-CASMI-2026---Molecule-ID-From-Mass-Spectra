@@ -233,8 +233,9 @@ def _sha256(path):
 def _casmi_modules(code_dir):
     if code_dir not in sys.path:
         sys.path.insert(0, code_dir)
-    if __import__('importlib').util.find_spec('numba') is None:
+    if 'numba' not in sys.modules and __import__('importlib').util.find_spec('numba') is None:
         nb = types.ModuleType('numba')
+        nb.__spec__ = __import__('importlib.machinery').machinery.ModuleSpec('numba', None)
         nb.njit = lambda *a, **k: a[0] if a and callable(a[0]) else (lambda f: f)
         nb.prange = range
         sys.modules['numba'] = nb
