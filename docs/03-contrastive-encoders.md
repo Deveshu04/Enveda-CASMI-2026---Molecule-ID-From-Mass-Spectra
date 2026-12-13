@@ -34,7 +34,7 @@ training structures and PubChem decoys (4.96 million decoys over 50,109 formulas
 the two encoders from 0.648 to 0.660 and from 0.628 to 0.659, at a small cost in fingerprint Tanimoto.
 
 Retrieval of the true structure among the PubChem structures of its formula, 2,255 held-out molecules, positive mode,
-all groups except natural products (MRR / top 1 / top 25):
+all groups except natural products (MRR / top 1 / top 25; `mist/mist_retrieval.py`):
 
 | Encoders | MRR | Top 1 | Top 25 |
 |---|---|---|---|
@@ -42,7 +42,7 @@ all groups except natural products (MRR / top 1 / top 25):
 | retrained + retrained from msg weights | 0.533 | 0.387 | 0.852 |
 | retrained alone | 0.528 | 0.389 | 0.843 |
 
-**Released encoders memorise their training structures.** On natural products, the released augmented MIST encoders rank
+**Released encoders memorise their training structures** (`mist/mist_aug_bench.py`). On natural products, the released augmented MIST encoders rank
 the truth first 84.5% of the time, but 74 of those 84 molecules are MassSpecGym training structures
 [[Bushuiev2024]](references.md#bushuiev2024). On 151 molecules outside MassSpecGym training, our retrained and fine-tuned pair
 ranks the truth first 62.3% of the time (MRR 0.752), the best released encoder 25.2% (MRR 0.335). On 1,387 natural products
@@ -55,8 +55,9 @@ for the plain retrained one, with a confidence interval that includes zero. A fi
 the released encoder (fold 0, 53 held-out molecules, 1,000 steps) left fingerprint Tanimoto unchanged (0.7339 to 0.7334,
 paired 95% interval −0.014 to +0.014), so it was not adopted.
 
-In the pipelines of Section 6, MIST re-sorting of training-library candidates of a formula raised base C6 from 0.479 to
-0.486, the best gain of an encoder on the hidden test set (Fig. 3 in the README).
+In the pipelines of Section 6, MIST re-sorting of training-library candidates of a formula added +0.004 on top of the
+same-formula overlay on C6 (0.482 to 0.486; the base alone scored 0.479), the best result of an encoder on the hidden test
+set (Fig. 3 in the README).
 
 ## Folds by structure cluster
 
@@ -74,5 +75,5 @@ We conditioned it on our retrained encoders and on the formula ranker of Section
 natural-product structures in SAFE notation [[Noutahi2024]](references.md#noutahi2024). Generated structures matched the
 answer for 4 of 40 held-out molecules with the released encoder (3 of them seen natural products) and 1 of 28 with ours
 outside natural products. The best structure from the released encoders, inserted at rank 3 of the hidden-set lists when
-its fingerprint similarity reached 0.5, did not change the score (0.481 against 0.482).
+its fingerprint similarity reached 0.5, lowered the score by 0.001 (0.481 against 0.482).
 The structures absent from every list remain the largest unreached share (Section 1).

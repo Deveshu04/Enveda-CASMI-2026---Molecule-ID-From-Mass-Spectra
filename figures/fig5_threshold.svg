@@ -359,8 +359,8 @@ L 458.968672 228.96
    </g>
    <g id="text_17">
     <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; fill: #191919" transform="translate(244.191313 155.906037)">Margin used on the hidden test set.</text>
-    <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; fill: #191919" transform="translate(244.191313 166.108361)">MRR@25 there: 0.531 with the rule,</text>
-    <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; fill: #191919" transform="translate(244.191313 176.310686)">0.532 without it.</text>
+    <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; fill: #191919" transform="translate(244.191313 166.108361)">MRR@25 there: 0.531 without the cap,</text>
+    <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; fill: #191919" transform="translate(244.191313 176.310686)">0.532 with the 15-list cap.</text>
    </g>
   </g>
  </g>

@@ -12,7 +12,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-spec = importlib.util.spec_from_file_location('bench', Path(__file__).with_name('bench_r1_analysis.py'))
+spec = importlib.util.spec_from_file_location('bench', Path(__file__).with_name('swap_rules.py'))
 B = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(B)
 

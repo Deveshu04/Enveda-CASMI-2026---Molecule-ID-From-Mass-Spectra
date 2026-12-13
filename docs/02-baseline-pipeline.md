@@ -38,21 +38,21 @@ ranker's training set, the same signal gave 0.373.
 
 ## Measurements behind the design
 
-**Library search has a usable confidence signal.** Plain voting over library spectra, with the query molecule's own spectra
-hidden, ranks the right structure first for 90.7% of 248 `enveda-np-examples` molecules (MRR 0.944) and 78.9% of 398
+**Library search has a usable confidence signal** (`library/bench_library.py`). Plain voting over library spectra, with the
+query molecule's own spectra hidden and the true precursor mass, ranks the right structure first for 90.7% of 248 `enveda-np-examples` molecules (MRR 0.944) and 78.9% of 398
 `enveda-180` molecules that public libraries also hold (MRR 0.866). The margin to the runner-up separates sure from unsure
 matches: at a margin of 0.4 or more (64% of molecules) the first structure is right 98.7% of the time; below 0.1 (15%),
 56.8%. How spectra are combined matters on noisy timsTOF data: on `enveda-180`, best single match by cosine reaches 50.3%,
 entropy similarity 71.1%, per-spectrum voting 78.9%.
 
-**A learned ranker does not beat voting on known natural products.** LightGBM rankers trained on 2,490 timsTOF queries of
-structures that public libraries also hold, in folds by structure, all reach 91.5% at rank 1 on the 248 natural products,
-the same as plain voting; PubChem documentation alone reaches 71.8%. All 21 remaining errors are same-formula isomers,
+**A learned ranker does not beat voting on known natural products** (`library/bench_known.py`). LightGBM rankers trained on
+2,490 timsTOF queries of structures that public libraries also hold, in folds by structure, all reach 91.5% at rank 1 on the
+248 natural products, the same as plain voting with the measured precursor mass (91.5%, against 90.7% with the true mass); PubChem documentation alone reaches 71.8%. All 21 remaining errors are same-formula isomers,
 mostly close neighbours (a methoxy group moved, another sugar linkage), whose spectra are nearly identical (cosine 0.88
 against 0.93). About 8.5% error looks close to the limit of MS/MS evidence of this kind, which is why Sections 4 and 5 turn
 to isomers.
 
-**Molecular formula is close to solved without external tools.** A small LightGBM ranker over about 68 candidate formulas
+**Molecular formula is close to solved without external tools** (`formula/bench_formula.py`). A small LightGBM ranker over about 68 candidate formulas
 per molecule, using precursor error, subformula-explained intensity and composition, with folds grouped by formula:
 
 | Features | NP top 1 | NP top 2 | NP top 3 | `enveda-180` top 1 |

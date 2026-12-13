@@ -29,6 +29,8 @@ metabolite mass spectra with domain-inspired chemical formula transformers (MIST
 <a id="goldman2024"></a>**[Goldman2024]** S. Goldman, J. Li, C. W. Coley. Generating molecular fragmentation graphs with autoregressive
 neural networks (ICEBERG). *Analytical Chemistry* 96, 3419–3428 (2024).
 
+<a id="glacier"></a>**[GLACIER]** GLACIER: mass spectrum prediction as object detection. https://pmc.ncbi.nlm.nih.gov/articles/PMC13692681
+
 <a id="mspred"></a>**[ms-pred]** S. Goldman et al. *ms-pred*: mass spectrum prediction models, including the ICEBERG and GLACIER
 implementations used here. https://github.com/coleygroup/ms-pred (MIT).
 
@@ -89,7 +91,8 @@ https://www.kaggle.com/code/alexchilton/casmi26-lb-0-479-midx-exact-dedup-fill
 https://www.kaggle.com/code/alexchilton/casmi26-lb-0-487-peaks-to-structures-scorer
 
 <a id="c9"></a>**[C9]** alexchilton (in-test network re-rank by analyticaobscura). CASMI26 LB 0.488 | Peaks to Structures + Network.
-https://www.kaggle.com/code/alexchilton/casmi26-lb-0-488-peaks-to-structures-network
+https://www.kaggle.com/code/alexchilton/casmi26-lb-0-488-peaks-to-structures-network; used at network weight 0.35, the
+setting and score (0.492) published by Rogers Johnson, https://www.kaggle.com/code/rogersjohnson/casmi26-l4-lam035
 
 <a id="c10"></a>**[C10]** omerfarukmerey. CASMI26 0.500 | APRIOR Stack + FR after P5 Tail.
 https://www.kaggle.com/code/omerfarukmerey/casmi26-0-500-aprior-stack-fr-after-p5-tail
@@ -115,4 +118,7 @@ https://www.kaggle.com/code/kozykappa/casmi26-from-0-501-to-0-511-npx-e180x-vt
 ahmedberatozer/casmi26-iceberg and ahmedberatozer/casmi26-glacier (packaged ICEBERG and GLACIER), dmitriigluzdov/casmi26-pubchem-popularity-prior
 and dmitriigluzdov/casmi26-attributed-v4g-reproduction-assets, thedevastator/open-source-natural-product-annotations,
 jnliang/casmi26-scorers-training-code and the jnliang/casmi26-scorer-* checkpoints (the held-out scorers of the benchmark),
-metric/rdkit-2026-3-3-wheel. Each is at https://www.kaggle.com/datasets/<owner>/<name>.
+metric/rdkit-2026-3-3-wheel. Each is at https://www.kaggle.com/datasets/<owner>/<name>. Two helper modules from the community
+pipelines are imported by some analyses when present in `ref/` and are not distributed here: `frag_rescore.py`, the
+MetFrag-lite re-scorer embedded in community pipelines such as romantamrazov's CASMI 2026 | Spectral Parallax
+(https://www.kaggle.com/code/romantamrazov/casmi-2026-spectral-parallax), and `casmi_engine/`.

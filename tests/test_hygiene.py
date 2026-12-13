@@ -14,10 +14,11 @@ BINARY = {".png", ".jpg", ".jpeg", ".gif", ".pdf", ".ico"}
 DENY = [re.compile(p, re.IGNORECASE) for p in (
     r"hybrid\d+", r"\bprobe", r"leaderboard", r"\bmedals?\b", r"HANDOFF", r"AGENTS\.md", r"\bclaude\b", r"co-authored-by",
     r"ghp_[A-Za-z0-9]{20,}", r"github_pat_[A-Za-z0-9_]{20,}", r"hf_[A-Za-z0-9]{30,}", r'"key"\s*:\s*"[0-9a-f]{32}"',
-    r"-----BEGIN [A-Z ]*PRIVATE KEY-----")]
+    r"-----BEGIN [A-Z ]*PRIVATE KEY-----", r"\.scratch", r"COORD\.md", r"\blb\d{3}\b", r"(?-i:\bagents?\b)")]
+IDENTIFIERS = [re.compile(p, re.M) for p in (r'"[A-Z]{14}"\s*:', r"(?:^|,)[A-Z]{14},")]  # InChIKey14 as a JSON key or CSV field
 KAGGLE = re.compile(r"\bkaggle\b", re.IGNORECASE)
 KAGGLE_JSON = re.compile(r"kaggle\.json", re.IGNORECASE)
-KAGGLE_PATHS = ("docs/references.md", "results/bases.csv")
+KAGGLE_PATHS = ("docs/references.md", "results/bases.csv", "THIRD_PARTY_NOTICES.md")
 KAGGLE_PREFIXES = ("src/", "tests/")
 README_SECTIONS = re.compile(r"^#+ .*(credits|acknowledgements)", re.IGNORECASE)
 
@@ -42,7 +43,7 @@ def outside_readme_sections(text):
 
 def scan_text(text, path):
     """Violations in `text`, a file at repository-relative `path` (posix) or a commit message."""
-    found = [f"{path}: {r.pattern}" for r in DENY + extra_terms() if r.search(text)]
+    found = [f"{path}: {r.pattern}" for r in DENY + IDENTIFIERS + extra_terms() if r.search(text)]
     if KAGGLE_JSON.search(text) and not path.startswith("src/"):
         found.append(f"{path}: kaggle.json")
     if path in KAGGLE_PATHS or path.startswith(KAGGLE_PREFIXES):
@@ -71,6 +72,15 @@ def test_scan_flags_internal_terms():
     assert scan_text("Co-Authored-By: someone", "msg")
     assert scan_text("token ghp_" + "a" * 36, "x.py")
     assert not scan_text("Isomer-aware structure identification", "README.md")
+
+
+def test_scan_flags_identifiers_and_internal_paths():
+    assert scan_text('{"IHYLMNWQQGXGJT": 3}', "x.json")
+    assert scan_text("order,pid,key\n0,270229,IHYLMNWQQGXGJT,CCO", "x.csv")
+    assert scan_text("see .scratch/a100prep/COORD.md", "x.py")
+    assert scan_text("base ref/lb479-midx", "x.py")
+    assert scan_text("False only when an agent asks", "x.py")
+    assert not scan_text("PYTHONWARNINGS EDGEUNPARSABLE", "x.py")
 
 
 def test_extra_terms_file(tmp_path, monkeypatch):

@@ -24,7 +24,7 @@ UP = "#006c10"
 SCORERS = [("channel", "Retrieval channel (ours)", BLUE), ("fpnet", "FPNet (ours)", BLUE), ("cssm", "CSSM (ours)", BLUE),
            ("gl", "GLACIER", AQUA), ("ice", "ICEBERG", AQUA), ("v10", "Neural V10", ORANGE), ("v9", "Neural V9", ORANGE),
            ("cp", "Neural CrossPhys", ORANGE), ("v11", "Neural V11", ORANGE)]
-SUBSETS = [("enveda-180", "Enveda timsTOF set"), ("enveda-np-examples", "Enveda natural-product examples"), ("all", "All eight libraries")]
+SUBSETS = [("enveda-180", "Enveda timsTOF set"), ("enveda-np-examples", "Enveda natural-product examples"), ("all", "All eight sources")]
 
 plt.rcParams.update({
     "font.family": "DejaVu Sans", "font.size": 9, "text.color": INK, "axes.labelcolor": INK2, "axes.edgecolor": AXIS,
@@ -137,7 +137,7 @@ def fig5_threshold(t, out):
         ax.text(r.threshold.iloc[-1] + 0.04, r.net.iloc[-1], label, va="center", fontsize=8.5, color=INK)
     ax.axhline(0, color=AXIS, lw=1)
     ax.axvline(1.25, color=INK2, lw=1, ls=(0, (3, 3)))
-    ax.text(1.29, -5.2, "Margin used on the hidden test set.\nMRR@25 there: 0.531 with the rule,\n0.532 without it.",
+    ax.text(1.29, -5.2, "Margin used on the hidden test set.\nMRR@25 there: 0.531 without the cap,\n0.532 with the 15-list cap.",
             va="top", fontsize=8.5, color=INK)
     ax.set_xlim(0, 2.65)
     ax.set_xlabel("Minimum fused margin of the challenger over the leader")

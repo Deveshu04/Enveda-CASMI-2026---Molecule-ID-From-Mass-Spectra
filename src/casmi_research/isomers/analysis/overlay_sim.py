@@ -1,4 +1,5 @@
-"""Provenance: original.
+"""Provenance: original. Imports frag_rescore.py, the MetFrag-lite re-scorer of the community pipelines, from ref/ (not
+distributed; see [Datasets] in docs/references.md).
 
 Run the notebook's overlay cell (src/casmi_research/isomers/cells/same_formula_overlay.py) end to end on a simulated test set.
 

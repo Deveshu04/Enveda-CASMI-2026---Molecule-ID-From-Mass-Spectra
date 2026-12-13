@@ -41,10 +41,13 @@ set. During development only a fixed part of that set was scored, about 130 of t
 moved to rank 1 changes a score by about 0.008, and a difference of 0.001 to 0.003 is within the noise of a single molecule
 changing rank. Scores on the full set are added to `results/` when they are released.
 
-On the scored part, our best lists held the correct structure at rank 1 for about 62, at rank 2 for about 8, and nowhere in
-the list for about 50 of every 127 molecules. Two consequences shape most of the work that follows:
+Diagnostic evaluations on the scored part estimated that our best lists held the correct structure at rank 1 for about 62,
+at rank 2 for about 8, and nowhere in the list for about 50 of every 127 molecules. Two consequences shape most of the work
+that follows:
 
-- A rule that swaps rank 1 and rank 2 must be right about eight times for every time it is wrong to gain anything.
+- A rule that swaps ranks 1 and 2 gains half a molecule for each list it corrects and loses half for each right leader it
+  moves down. Because right leaders outnumber answers at rank 2 by about eight to one, the rule pays only if it fires about
+  eight times as readily on lists whose answer is at rank 2 as on lists whose leader is right.
 - The largest share of the remaining error is structures absent from every list, which only better candidate generation can
   reach.
 

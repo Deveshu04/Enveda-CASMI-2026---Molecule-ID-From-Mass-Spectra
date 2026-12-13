@@ -4,8 +4,10 @@ Run analysis commands on a Kaggle CPU kernel instead of this machine.
 
     python src/casmi_research/campaigns/kaggle_cpu.py <name> "<command>" ["<command>" ...] [--models 1,2,3,4,5] [--pack <path> ...] [--wait]
 
-The project's analysis code (analysis/, src/, src/casmi_research/encoders/standalone/common.py, ref/frag_rescore.py, ref/casmi_engine/) is packed into the kernel script,
-plus every --pack file or folder (repository-relative, __pycache__ left out).
+The repository's code (every .py under src/casmi_research/) is packed into the kernel script, with the community helper
+modules some analyses import when they are present in ref/ (frag_rescore.py, the MetFrag-lite re-scorer embedded in
+community pipelines such as romantamrazov's CASMI 2026 | Spectral Parallax; casmi_engine/), plus every --pack file or folder
+(repository-relative, __pycache__ left out).
 On Kaggle it is unpacked into /tmp/proj, where data/, ds_parents/ and ds_cssm*/ point at the attached competition
 data and datasets, and out/ is /kaggle/working/out (the only thing kept). out/parent_formula.npy is built first if
 missing. Each command runs in /tmp/proj in turn, its output in out/<i>.log. With --wait the script waits for the
@@ -22,12 +24,14 @@ A = ap.parse_args()
 
 buf = io.BytesIO()
 with tarfile.open(fileobj=buf, mode='w:gz') as tar:
-    for d in ('analysis', 'src'):
-        for f in sorted(os.listdir(d)):
+    for root, dirs, files in os.walk(os.path.join('src', 'casmi_research')):
+        dirs[:] = sorted(d for d in dirs if d != '__pycache__')
+        for f in sorted(files):
             if f.endswith('.py'):
-                tar.add(os.path.join(d, f), arcname=f'{d}/{f}')
-    for f in ('src/casmi_research/encoders/standalone/common.py', 'ref/frag_rescore.py', 'ref/casmi_engine/derive.py', 'ref/casmi_engine/engine.py'):
-        tar.add(f, arcname=f)
+                tar.add(os.path.join(root, f), arcname=os.path.join(root, f).replace(os.sep, '/'))
+    for f in ('ref/frag_rescore.py', 'ref/casmi_engine/derive.py', 'ref/casmi_engine/engine.py'):
+        if os.path.exists(f):
+            tar.add(f, arcname=f)
     for p in A.pack:
         tar.add(p, arcname=p.replace(os.sep, '/'), filter=lambda t: None if '__pycache__' in t.name.split('/') else t)
 
@@ -56,7 +60,7 @@ except ImportError:
     subprocess.run([sys.executable, '-m', 'pip', 'install', '-q', '--no-index', whl], check=True)
 print('models:', sorted(glob.glob('ds_cssm*/*.pt')), flush=True)
 if not os.path.exists('out/parent_formula.npy'):
-    subprocess.run([sys.executable, '-c', "import sys, numpy as np, pandas as pd; sys.path.insert(0, 'analysis'); "
+    subprocess.run([sys.executable, '-c', "import sys, numpy as np, pandas as pd; sys.path.insert(0, 'src/casmi_research/isomers/analysis'); "
                     "from multiprocessing import Pool; from isomer_bench import formula; "
                     "s = pd.read_parquet('ds_parents/parents.parquet').smiles.tolist(); "
                     "p = Pool(); f = p.map(formula, s, chunksize=4000); "
@@ -72,7 +76,7 @@ for i, cmd in enumerate(COMMANDS):
 ''' % (base64.b64encode(buf.getvalue()).decode(), A.commands)
 
 slug = f'casmi26-cpu-{A.name}'
-kdir = os.path.join('kaggle_runs', A.name, 'kernel')
+kdir = os.path.join('runs', A.name, 'kernel')
 os.makedirs(kdir, exist_ok=True)
 open(os.path.join(kdir, 'run.py'), 'w', encoding='utf8').write(RUN)
 json.dump({'id': f'your-username/{slug}', 'title': slug, 'code_file': 'run.py', 'language': 'python', 'kernel_type': 'script',
@@ -88,7 +92,7 @@ if A.wait:
         s = subprocess.run(['kaggle', 'kernels', 'status', f'your-username/{slug}'], capture_output=True, text=True).stdout
         if any(k in s for k in ('COMPLETE', 'ERROR', 'CANCEL')):
             print(s.strip()); break
-    out = os.path.join('kaggle_runs', A.name)
+    out = os.path.join('runs', A.name)
     subprocess.run(['kaggle', 'kernels', 'output', f'your-username/{slug}', '-p', out], capture_output=True)
     for f in sorted(os.listdir(os.path.join(out, 'out')) if os.path.isdir(os.path.join(out, 'out')) else []):
         if f.endswith('.log'):

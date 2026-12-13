@@ -1,4 +1,5 @@
-"""Provenance: original.
+"""Provenance: original. Executes ref/casmi_engine/derive.py, the structure generator of a community pipeline (not
+distributed; see [Datasets] in docs/references.md).
 
 How often is a held-out structure one biosynthetic transformation away from a known structure?
 

@@ -26,8 +26,9 @@ Base notebooks are pulled into `ref/<name>/` with `kaggle kernels pull <owner>/<
         src/casmi_research/isomers/cells/class_swap.py \
         --base runs/kernels/casmi26-ref-u12 --set "SWAP_RULES=[('E', 'gl', 0.0), ('O', 'gl', 0.1)]"
 
-The notebook these commands produce was not re-run from this repository; it differs from the one evaluated only by a
-heading cell before the swap rules.
+The notebook these commands produce was not re-run from this repository. It differs from the one evaluated in markdown
+text, in a heading cell before the swap rules, and in the unanimity cell, whose counting branch (unused in the evaluated run)
+is removed here.
 
 ## How it was run
 

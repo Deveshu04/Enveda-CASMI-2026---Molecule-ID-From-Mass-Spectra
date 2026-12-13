@@ -1,7 +1,8 @@
 # Result tables
 
-Every figure and every number quoted in the README and in `docs/` is drawn from these tables. They hold measurements and
-names only: no spectra, structures or molecule identifiers from the challenge data.
+Every figure, Table 1 and every hidden-test-set score quoted in the README and in `docs/` are drawn from these tables;
+offline measurements are quoted in `docs/` with the script that produced them. The tables hold measurements and names
+only: no spectra, structures or molecule identifiers from the challenge data.
 
 | file | rows | what it holds |
 |---|---|---|
@@ -10,7 +11,9 @@ names only: no spectra, structures or molecule identifiers from the challenge da
 | `benchmark_scorers.csv` | scorer by subset | share of molecules whose correct structure each scorer ranks first among its candidate list (about 25 structures), on molecules unseen by the scorers |
 | `benchmark_threshold.csv` | threshold by subset | the rank-1 swap rule of `docs/07-unseen-molecule-benchmark.md` at each margin threshold: `h` share of wrong-isomer leaders it corrects, `f` share of right leaders it displaces, `net` = 0.5 (8 h - 62 f), the expected change in correctly ranked molecules per 127 hidden-set molecules, with a 90% bootstrap interval (`net_lo`, `net_hi`) |
 | `benchmark_rules.csv` | rule by subset | nine rank-1 swap rules, cross-validated (weights and threshold chosen on the other folds): `top1` of the rule's scores, then `net`, its interval, `h` and `f` as above |
+| `rejudge_ranker.csv` | ranker version and cut | out-of-fold coverage and precision of the isomer re-judge ranker (Section 5), from its training logs; molecule counts of v5 and v6 are approximate |
 | `workstreams.csv` | one per workstream | start, end and summary of each line of work (Fig. 6) |
 
 Scores are MRR@25 on the scored development part of the CASMI 2026 hidden test set (about 130 of about 400 molecules), as
-reported at evaluation time, rounded to three decimals.
+reported at evaluation time, rounded to three decimals. The rank composition of that part (about 62 right leaders and 8
+answers at rank 2 per 127 molecules) was estimated from diagnostic evaluations on the same scored part.

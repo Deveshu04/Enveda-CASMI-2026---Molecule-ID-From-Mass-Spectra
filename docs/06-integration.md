@@ -23,7 +23,7 @@ a dry run and report what they would change.
 
 Fig. 3 and Table 1 of the README pair each base with our configurations on it. In short:
 
-- **Contrastive re-scoring hurt at first and helped once restricted.** On C1, re-scoring every list at strength 0.5 lost
+- **Contrastive re-scoring hurt at first and was neutral once restricted.** On C1, re-scoring every list at strength 0.5 lost
   (0.403 against 0.456); protecting library-matched molecules recovered part of it (0.432); restricting it to ranks 2 to 25
   left the base unchanged (0.456). The same models as a rank-fusion vote [[Cormack2009]](references.md#cormack2009) added
   +0.002 on C3.

@@ -1,4 +1,5 @@
-"""Provenance: original.
+"""Provenance: original. Imports frag_rescore.py, the MetFrag-lite re-scorer of the community pipelines, from ref/ (not
+distributed; see [Datasets] in docs/references.md).
 
 Same-formula isomer ranking where the community pipeline has no ICEBERG/GLACIER evidence.
 

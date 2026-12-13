@@ -18,7 +18,10 @@ Write-up: [Section 8](../../../docs/08-compute-campaigns.md).
 
 A session notebook and its archive were uploaded to an AIKosh A100 and run once; the controller then worked unattended and
 uploaded results to private Kaggle datasets, read with the Kaggle CLI from a `kaggle.json` uploaded next to the notebook.
-Dataset references use the placeholder `your-username`.
+Dataset references use the placeholder `your-username`. The session folders keep their letters: `slots/a` (MIST
+natural-product adaptation), `slots/b` (out-of-fold CSSMs and the GLACIER benchmark), `slots/rj` (re-judge features).
+The rehearsal jobs in `tests/dress_jobs/` read a `structures.csv` (columns `order,pid,key,smiles,formula,mass,n_heavy,src,tier`)
+and `jobs/ft-eval/eval.py` reads a `stock_ranks.json`; both hold results on challenge molecules and are not distributed.
 
     python src/casmi_research/campaigns/tests/controller_unit_test.py
     python src/casmi_research/campaigns/tests/module_copies_test.py

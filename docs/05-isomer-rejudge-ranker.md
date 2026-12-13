@@ -6,8 +6,9 @@ Code: [`src/casmi_research/rejudge/`](../src/casmi_research/rejudge/README.md), 
 ## Question
 
 Can a ranker trained only on molecules its models never saw re-judge rank 1 against same-formula challengers, and move it
-only when it is almost surely wrong? Section 1 sets the bar: a swap must be right about eight times for each time it is
-wrong, and the pipelines' own scorers were trained on the very molecules a validation would use.
+only when it is almost surely wrong? Section 1 sets the bar: a swap rule must fire about eight times as readily on lists
+whose answer is at rank 2 as on lists whose leader is right, and the pipelines' own scorers were trained on the very
+molecules a validation would use.
 
 ## Training sets
 
@@ -37,6 +38,8 @@ bound on precision. Lists measured only as `[M+Na]+` and lists with a strong lib
 cell (`cells/rejudge_cell.py`) computes the same features for each hidden-set list within the notebook's time budget and
 leaves the submission unchanged on any failure.
 
+Out-of-fold coverage and precision of the gate (`results/rejudge_ranker.csv`):
+
 | Ranker | Training molecules | Cut | Out-of-fold coverage | Out-of-fold precision |
 |---|---|---|---|---|
 | v5 | about 8,000 | margin 8.5 | 12.1% | 78% |
@@ -53,5 +56,6 @@ v7, cuts 0.80 to 0.95) and 0.515 on C15 (v7 at 0.85 and 0.92), `results/progress
 This is not evidence that the gate never fired. In the development runs the cell's own self-test failed: GLACIER scores
 recomputed inside the notebook drifted from the reference by 0.011 to 0.069 against a tolerance of 0.01, so the cell judged
 no molecule there, and the scored runs do not report how often it fired. Whether the gate is inert or offsetting on hidden
-molecules is therefore open. The tolerance check is the first thing to revisit: the out-of-fold precision of v6 and v7 is
-high enough to clear the eight-to-one bar of Section 1 if it transfers.
+molecules is therefore open. The tolerance check is the first thing to revisit. Out-of-fold precision is measured at the
+training sets' own mix of right and wrong leaders, not at the hidden set's eight-to-one mix, so it does not show directly
+whether the gate clears the bar of Section 1; its out-of-fold firing rates on right and wrong leaders would.

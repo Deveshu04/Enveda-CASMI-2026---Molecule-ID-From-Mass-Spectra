@@ -17,5 +17,7 @@ Write-up: [Section 4](../../../docs/04-isomer-rescoring.md).
 ## How it was run
 
 The cells are appended to a community notebook with `src/casmi_research/integration/append_cells.py` and run inside it on a
-hosted Kaggle GPU notebook; they read that notebook's candidate evidence table. The atlas ran in the A100 sessions
-(Section 8) and was rehearsed on hosted T4 GPUs.
+hosted Kaggle GPU notebook; they read that notebook's candidate evidence table. The ICEBERG atlas ran in the A100 session of
+11 to 12 November; the GLACIER atlas ran on hosted T4 GPUs (`atlas/build_glacier_atlas.py`). The offline analyses import
+two community helper modules from `ref/` that are not distributed: `frag_rescore.py` (MetFrag-lite) and
+`casmi_engine/derive.py` (a structure generator); see [Datasets] in `docs/references.md`.

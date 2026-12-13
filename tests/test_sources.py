@@ -13,6 +13,7 @@ TEXT_SUFFIXES = {".py", ".md", ".json", ".sh", ".txt", ".toml", ".yml", ".yaml"}
 PATH = re.compile(r"(?<![\w/.-])((?:src|scripts|tests|docs|results|figures|a100|analysis|tools|kernels|kaggle_runs)/[\w./-]*?"
                   r"\.(?:py|md|json|sh|ipynb|csv))\b")
 EXTERNAL_PATHS = {"src/mist/artifacts.json"}  # a path inside the MIST source release
+RUNTIME_MODULES = {"ice_runner.py", "gl_runner.py"}  # shipped inside the ICEBERG and GLACIER packages read at run time
 
 
 def python_files():
@@ -50,3 +51,15 @@ def test_referenced_paths_resolve():
                          for m in PATH.findall(p.read_text(encoding="utf-8", errors="ignore"))
                          if m not in EXTERNAL_PATHS and not (REPO / m).exists()})
     assert unresolved == []
+
+
+def test_sibling_files_resolve():
+    """Files a module opens next to itself (`with_name`, `spec_from_file_location`, joins on its own folder) exist."""
+    sibling = re.compile(r"""(?:with_name\(|spec_from_file_location\(\s*['"][\w.-]+['"],\s*[^)]*?['"])([\w.-]+\.py)['"]""")
+    missing = []
+    for p in python_files():
+        for name in sibling.findall(p.read_text(encoding="utf-8")):
+            if name not in RUNTIME_MODULES and not (p.parent / name).exists() and not list(REPO.rglob(name)):
+                missing.append(f"{p.relative_to(REPO).as_posix()}: {name}")
+    assert missing == []
+

@@ -12,18 +12,19 @@ on the hidden test set), contrastive spectrum–structure encoders, re-scoring o
 an isomer re-judge ranker trained only on molecules its models never saw, a benchmark of rank-1 swap rules on unseen
 molecules, and the A100 campaign system that trained the models. Attached to community pipelines, our components added
 +0.002 to +0.009 to eleven of seventeen of them; the reference configuration scores 0.532 on the scored part of the hidden
-test set. Every number below is drawn from the tables in [`results/`](results/README.md), and the negative results are
+test set, the same as community pipeline C17 alone. Every hidden-test-set score, Table 1 and every figure are drawn from the
+tables in [`results/`](results/README.md); offline measurements name the script that produced them. Negative results are
 reported with the positive ones.
 
 ## Highlights
 
 - **A complete pipeline from scratch** (Section 2): candidate retrieval by mass, library search, a fingerprint network, a
   contrastive model, fragment evidence and a LightGBM re-ranker, from 0.250 to 0.373 in six versions.
-- **Isomer swap rules judged by a spectrum simulator** (Section 4): +0.004 to +0.008 on seven independent community pipelines,
-  from a rule with two parameters.
-- **Measured honestly on unseen molecules** (Sections 3, 5, 7): structure-cluster folds, out-of-fold encoders, a re-judge
-  ranker with 94% to 99% out-of-fold precision, and a benchmark that exposed released encoders' memorisation of their
-  training structures.
+- **Isomer swap rules judged by a spectrum simulator** (Section 4): +0.004 to +0.008 on seven of the ten community pipelines
+  they were added to (no change on C12, C16 and C17), from a rule with two parameters.
+- **Measured on molecules the models never saw** (Sections 3, 5, 7): structure-cluster folds, out-of-fold encoders, a
+  re-judge ranker trained only on such molecules, a retrieval benchmark that exposed released encoders' memorisation of
+  their training structures (Section 3), and a benchmark of rank-1 swap rules with held-out scorer checkpoints (Section 7).
 - **A record of what did not transfer** (Section 9): offline gains from fine-tuned simulators and an uncapped swap rule did
   not hold on the hidden test set.
 
@@ -75,7 +76,8 @@ ranks 1 and 2 of the final list.
 
 Table 1. MRR@25 on the scored part of the hidden test set. Own pipeline: each version that improved on the previous best.
 Integration: for each community pipeline (base, see Credits), the first of our configurations that reached our best score on
-it, against the base's score from our unchanged run of it or, where marked, its published score.
+it, against the base's score from our unchanged run of it or, where marked, its published score. The reference configuration
+of Section 6 is a later configuration on C17 with the same score.
 
 | Stage | Configuration | Base | MRR@25 | Base MRR@25 | Gain |
 |---|---|---|---|---|---|
@@ -181,7 +183,8 @@ Steffen Neumann [[Schymanski2013]](docs/references.md#schymanski2013).
 **Community pipelines.** Our components were attached to public Kaggle notebooks by guhongbin [[C1]](docs/references.md#c1),
 ahmedberatozer with Dmitrii Gluzdov's pipeline and sanpier's neural re-rank [[C2]](docs/references.md#c2), alexchilton
 [[C3]](docs/references.md#c3) [[C4]](docs/references.md#c4) [[C6]](docs/references.md#c6) [[C7]](docs/references.md#c7)
-[[C8]](docs/references.md#c8) [[C9]](docs/references.md#c9) (C9 with analyticaobscura's in-test network re-rank), busyaprime
+[[C8]](docs/references.md#c8) [[C9]](docs/references.md#c9) (C9 with analyticaobscura's in-test network re-rank at the weight
+published by Rogers Johnson), busyaprime
 [[C5]](docs/references.md#c5), omerfarukmerey [[C10]](docs/references.md#c10), jnliang [[C11]](docs/references.md#c11),
 pablodiegoo [[C12]](docs/references.md#c12), ishankarnick [[C13]](docs/references.md#c13), mathleteutd
 [[C14]](docs/references.md#c14), kozykappa [[C15]](docs/references.md#c15), sanpier [[C16]](docs/references.md#c16) and
@@ -190,8 +193,8 @@ cosmorin [[C17]](docs/references.md#c17). Their notebooks are not copied here ex
 jnliang's; the PubChem tier and simulator packages are ahmedberatozer's and Dmitrii Gluzdov's
 [[Datasets]](docs/references.md#datasets).
 
-**Methods and software.** MIST [[Goldman2023]](docs/references.md#goldman2023), ICEBERG and GLACIER
-[[Goldman2024]](docs/references.md#goldman2024) [[ms-pred]](docs/references.md#mspred), FRIGID
+**Methods and software.** MIST [[Goldman2023]](docs/references.md#goldman2023), ICEBERG [[Goldman2024]](docs/references.md#goldman2024), GLACIER
+[[GLACIER]](docs/references.md#glacier) [[ms-pred]](docs/references.md#mspred), FRIGID
 [[FRIGID]](docs/references.md#frigid), MassSpecGym [[Bushuiev2024]](docs/references.md#bushuiev2024), PubChem
 [[Kim2023]](docs/references.md#kim2023), COCONUT [[Sorokina2021]](docs/references.md#sorokina2021), LightGBM
 [[Ke2017]](docs/references.md#ke2017) and RDKit [[RDKit]](docs/references.md#rdkit). Third-party licences:

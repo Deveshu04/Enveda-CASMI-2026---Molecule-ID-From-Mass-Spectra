@@ -23,7 +23,9 @@ dependencies, priority, deadline):
   jobs are never recomputed.
 
 `build_release.py` packs the controller, the job folders and their inputs into a release (notebook plus archive) with a
-manifest of hashes that a rebuild must reproduce exactly. `build_dress.py` turns a release into a short rehearsal on a
+manifest of hashes; with the same inputs a rebuild reproduces the manifest exactly. The release inputs (simulator packages,
+pool tables, benchmark inputs) come from the challenge data and are not distributed, so releases cannot be rebuilt from this
+repository alone. `build_dress.py` turns a release into a short rehearsal on a
 hosted T4, and `build_jobtest.py` runs one job there, so every job ran once before a session started. A job folder may hold
 a copy of a shared module; `module_copies.py` refuses to build when a copy differs from its source.
 
@@ -32,11 +34,12 @@ a copy of a shared module; `module_copies.py` refuses to build when a copy diffe
 | Session | Jobs | Section |
 |---|---|---|
 | 30 October | contrastive model and forward-model trainers | 3 |
-| 11 to 12 November | simulated-spectra atlas of the candidate pool | 4 |
-| 19 November, two sessions | GLACIER atlas and MIST natural-product adaptation; GLACIER PubChem-isomer benchmark, five out-of-fold CSSMs and their evaluation | 3, 4 |
+| 11 to 12 November | ICEBERG atlas of the candidate pool; ICEBERG and GLACIER fine-tuning | 4 |
+| 19 November, two sessions | MIST natural-product adaptation; GLACIER PubChem-isomer benchmark, five out-of-fold CSSMs and their evaluation | 3, 4 |
 | 27 and 28 November | re-judge training sets: fold-safe FPNet, ICEBERG, GLACIER and CSSM scores (`slots/rj/`) | 5 |
 
-Fine-tuning jobs for ICEBERG and GLACIER (`jobs/ft-*`) and their benchmark ran in the same framework (Section 4).
+The session folders keep their session letters: `slots/a` (MIST natural-product adaptation), `slots/b` (out-of-fold CSSMs and
+the GLACIER benchmark) and `slots/rj` (re-judge features); `build_release.py --slot a|b` selects one.
 
 ## Tests
 

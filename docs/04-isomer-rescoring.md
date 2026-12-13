@@ -42,14 +42,15 @@ computed by the pipeline for each candidate. The rules adopted were `E:gl` (any 
 
 The gain repeated on seven pipelines from 14 to 29 November (+0.004 to +0.008, one to two molecules moved to rank 1 on the
 scored part) and vanished on C12 and on the last two, which carry their own neural rank-1 swap. Variants that judged the
-swap with the pipelines' neural ensemble instead of GLACIER lost (0.456 at margin 0.1, 0.421 at margin 0.5 on C8), as did
+class O swap with the pipelines' neural ensemble instead of GLACIER lost (0.456 at margin 1.0 and 0.421 at margin 0.5,
+against 0.491 for our C8 configuration with `E:gl` alone), as did
 lowering the pipeline's own GLACIER weight (0.450); gates by formula or engine consensus were neutral and a gate by
 library match cost 0.004 (`results/progression.csv`).
 
 ## Fine-tuned simulators
 
 ICEBERG's intensity model [[Goldman2024]](references.md#goldman2024) and GLACIER were fine-tuned in an A100 session on
-timsTOF spectra of `enveda-180` with a replay of natural-product spectra. On held-out benchmarks the fine-tuned ICEBERG raised
+timsTOF spectra of `enveda-180` with a replay of natural-product spectra (`campaigns/jobs/ft-*`). On held-out benchmarks the fine-tuned ICEBERG raised
 top-1 isomer ranking from 0.602 to 0.639 on natural products and from 0.815 to 0.850 on `enveda-180`. On the hidden test set
 the same model lowered base C8 from 0.487 to 0.477, and the fine-tuned GLACIER to 0.462. The benchmark gains did not transfer,
 a pattern Section 7 meets again.
@@ -62,11 +63,13 @@ are re-ranked by entropy similarity [[Li2021]](references.md#li2021) to the meas
 leaves out enter at rank 3. On C9 this added +0.002 (0.499 to 0.501); 300 candidates, three formulas, or every molecule gave
 the same score; on C10 it cost 0.003.
 
-## Simulated-spectra atlas
+## Simulated-spectra atlases
 
-To make simulator scores available for the whole candidate pool, an A100 job simulates GLACIER spectra for the 478,122
-pool structures in resumable shards (`atlas/`). The atlas reproduces the pipeline's own GLACIER scores (Spearman 0.9999 to 1.0 on four test
-molecules with 36 to 56 isomers each; mean absolute difference below 5×10⁻⁵) at 117 predictions per second on two T4 GPUs.
+Two atlases make simulator scores available for the whole candidate pool (`atlas/`). ICEBERG spectra for the pool's 478,122
+structures were simulated in resumable shards by an A100 job in the session of 11 to 12 November (Section 8). GLACIER spectra
+for 710,701 pool structures were simulated on hosted T4 GPUs and finished on 17 November. Before that run, a check against
+the pipeline's own GLACIER scores on four molecules with 36 to 56 isomers each gave Spearman 0.9999 to 1.0 and a mean
+absolute difference of at most 5×10⁻⁵, at 117 predictions per second on two T4 GPUs (`atlas/build_glacier_atlas.py`).
 
 ## Structures outside the databases
 
@@ -74,4 +77,5 @@ For molecules whose answer no database holds, the contrastive models choose up t
 parents, and single biosynthetic transformations of those parents propose new structures, scored by contrastive cosine plus
 parent consensus (`novel_structures/`). Offline, on the 250 natural-product examples, the reach of one transformation and
 the gate of the insertion rule were measured (`novel_structures/analysis/`). On the hidden test set, three derivatives at
-ranks 3 to 5 lowered our C5 configuration from 0.481 to 0.478, and derivatives of PubChem parents lowered C13 from 0.513 to 0.481.
+ranks 3 to 5 lowered our C5 configuration from 0.481 to 0.478, and derivatives of PubChem parents lowered our C13
+configuration from 0.513 to 0.481.

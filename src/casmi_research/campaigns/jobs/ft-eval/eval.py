@@ -9,8 +9,10 @@ never reinstalled) with ckpt/inten.pt replaced by --ckpt; or --pkg as given.
 
 Runs atlas_worker.py (the bundle's, unchanged) on CPU: P = JOB_CORES // threads processes with OMP_NUM_THREADS = threads,
 --tier 0 (the 37,011 structures of the benchmark windows, 3 energies each), then atlas_bench.py on bench_np.json and
-bench_enveda.json. Stock numbers come from stock_ranks.json (per-molecule ranks of the stock simulator, Kaggle rehearsal
-atlas_dress3: np top-1 0.602, MRR 0.727; enveda top-1 0.815, MRR 0.890), recomputed on the molecules this run completed.
+bench_enveda.json. Stock numbers come from stock_ranks.json (per-molecule ranks of the stock simulator from a hosted-GPU
+rehearsal: np top-1 0.602, MRR 0.727; enveda top-1 0.815, MRR 0.890), recomputed on the molecules this run completed.
+stock_ranks.json holds per-molecule results on challenge molecules and is not distributed: write it next to this file
+with atlas_bench.py run on the stock simulator.
 RESULT.json: pass = every benchmark molecule complete and np top-1 >= stock + 0.02 and enveda top-1 >= stock - 0.01.
 """
 import argparse, json, os, shutil, subprocess, sys, time

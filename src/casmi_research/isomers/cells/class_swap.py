@@ -15,8 +15,8 @@
 # rank 2 share a molecular formula), `any` always. Both candidates need a finite value; rules apply in order to the lists
 # as they were before this cell, and a list is swapped once at most. Gates `SWAP_GATES` hold a list against every rule:
 # `same` unless rank 1 and rank 2 share a molecular formula, `lib` where the molecule's `library_max` reaches 0.9 or the
-# external-library rule matched it (`APEX_HITS`), `cons` in class O where rank 1 leads both engines. Public reading of
-# `('E', 'gl', 0.0)` on Nov 14: +1 molecule (0.487 to 0.491). If this cell fails, the list before it stays submitted.
+# external-library rule matched it (`APEX_HITS`), `cons` in class O where rank 1 leads both engines. Measured effects of
+# each rule are in results/progression.csv. If this cell fails, the list before it stays submitted.
 # %%
 SWAP_RULES = [('E', 'gl', 0.0)]
 SWAP_GATES = []

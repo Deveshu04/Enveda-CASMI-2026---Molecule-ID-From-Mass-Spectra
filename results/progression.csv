@@ -41,7 +41,7 @@ date,phase,configuration,score,base_key,base_score,base_score_source,component
 2026-11-14,integration,Isomer swap rule E:gl,0.491,C8,0.487,own_verbatim,rank 1/2 swap in class E where GLACIER prefers rank 2
 2026-11-14,integration,Swap rule E judged by fine-tuned GLACIER,0.462,C8,0.487,own_verbatim,fine-tuned GLACIER and swap rule E
 2026-11-14,integration,Fine-tuned simulators and swap rule E,0.461,C8,0.487,own_verbatim,both fine-tuned simulators and swap rule E
-2026-11-15,integration,"Swap rules E:gl, O:neural>0.1",0.456,C8,0.487,own_verbatim,"swap rule E:gl; class O swap by the neural ensemble, margin 0.1"
+2026-11-15,integration,"Swap rules E:gl, O:neural>1.0",0.456,C8,0.487,own_verbatim,"swap rule E:gl; class O swap by the neural ensemble, margin 1.0"
 2026-11-15,integration,"Swap rules E:gl, E:neural",0.487,C8,0.487,own_verbatim,swap rule E:gl; rest of class E by the neural ensemble
 2026-11-15,integration,"Swap rules E:gl, O:neural>0.5",0.421,C8,0.487,own_verbatim,"swap rule E:gl; class O swap by the neural ensemble, margin 0.5"
 2026-11-15,integration,"Isomer swap rules E:gl, O:gl>0.1",0.495,C8,0.487,own_verbatim,"isomer swap rules E:gl, O:gl>0.1"

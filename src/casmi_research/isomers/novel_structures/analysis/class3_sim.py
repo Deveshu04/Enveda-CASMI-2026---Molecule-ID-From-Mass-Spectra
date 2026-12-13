@@ -1,4 +1,5 @@
-"""Provenance: original.
+"""Provenance: original. Executes ref/casmi_engine/derive.py, the structure generator of a community pipeline (not
+distributed; see [Datasets] in docs/references.md).
 
 Class-3 simulation on the 250 enveda-np-examples: can contrastive-chosen parents rebuild a structure that is in no
 database?
