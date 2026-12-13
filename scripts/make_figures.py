@@ -4,6 +4,7 @@ Regenerates every figure and Table 1 from results/:
 
     python scripts/make_figures.py [out_dir]        (default: figures/)
 """
+import io
 import sys
 from pathlib import Path
 
@@ -40,7 +41,9 @@ def load(name):
 def save(fig, out, name):
     paths = [out / f"{name}.png", out / f"{name}.svg"]
     fig.savefig(paths[0], dpi=200, bbox_inches="tight", metadata={"Software": None})
-    fig.savefig(paths[1], bbox_inches="tight", metadata={"Date": None, "Creator": None})
+    buffer = io.BytesIO()
+    fig.savefig(buffer, format="svg", bbox_inches="tight", metadata={"Date": None, "Creator": None})
+    paths[1].write_bytes(buffer.getvalue().replace(b"\r\n", b"\n"))
     plt.close(fig)
     return paths
 
