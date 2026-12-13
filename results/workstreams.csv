@@ -1,0 +1,7 @@
+workstream,start,end,summary
+Own identification pipeline,2026-09-29,2026-10-21,"retrieval, learned re-ranking, documentation prior (0.250 to 0.373)"
+Contrastive and fingerprint encoders,2026-10-01,2026-11-21,"CSSM ensembles, FPNet, MIST retraining and contrastive fine-tuning, out-of-fold models"
+Simulator re-scoring of isomers,2026-10-21,2026-12-07,"ICEBERG and GLACIER signals, isomer swap rules, PubChem-isomer insertion, simulated-spectra atlas"
+GPU training campaigns,2026-10-30,2026-11-28,"A100 sessions run by a job controller: encoder training, simulator fine-tuning, atlas, re-judge sets"
+Isomer re-judge ranker,2026-11-24,2026-12-06,"training sets from six sources, fold-safe features, ranker versions 4 to 7, softmax gate"
+Unseen-molecule benchmark,2026-12-12,2026-12-13,"rank-1 swap rules tested on 1,178 molecules the public scorers never saw"

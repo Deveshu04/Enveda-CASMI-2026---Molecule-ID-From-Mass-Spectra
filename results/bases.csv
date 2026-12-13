@@ -1,0 +1,18 @@
+key,author,title,url,licence,published_score
+C1,guhongbin,casmi26 v465 v15 pop015,https://www.kaggle.com/code/guhongbin/casmi26-v465-v15-pop015,Apache-2.0,
+C2,"ahmedberatozer (pipeline by Dmitrii Gluzdov, neural re-rank by sanpier)",casmi26-v26a-neural025-port,https://www.kaggle.com/code/ahmedberatozer/casmi26-v26a-neural025-port,Apache-2.0,0.466
+C3,alexchilton,CASMI26 LB 0.467 | One Knob: RRF Offset 3 to 1,https://www.kaggle.com/code/alexchilton/casmi26-lb-0-467-one-knob-rrf-offset-3-to-1,Apache-2.0,0.467
+C4,alexchilton,"CASMI26 LB 0.472 | Leader-Safe, Ranks 2-25 at 0.75",https://www.kaggle.com/code/alexchilton/casmi26-lb-0-472-leader-safe-ranks-2-25-at-0-75,Apache-2.0,0.472
+C5,busyaprime,"LB 0.477 · Two 0.472 Fixes, Merged the Right Way",https://www.kaggle.com/code/busyaprime/lb-0-477-two-0-472-fixes-merged-the-right-way,Apache-2.0,0.477
+C6,alexchilton,CASMI26 LB 0.479 | MIDX Exact Dedup Fill,https://www.kaggle.com/code/alexchilton/casmi26-lb-0-479-midx-exact-dedup-fill,Apache-2.0,0.479
+C7,alexchilton,CASMI26 LB 0.480 | Neural Ensemble,https://www.kaggle.com/code/alexchilton/casmi26-lb-0-480-neural-ensemble,Apache-2.0,0.480
+C8,alexchilton,CASMI26 LB 0.487 | Peaks to Structures + Scorer,https://www.kaggle.com/code/alexchilton/casmi26-lb-0-487-peaks-to-structures-scorer,Apache-2.0,0.487
+C9,alexchilton (in-test network re-rank by analyticaobscura; network weight 0.35),CASMI26 LB 0.488 | Peaks to Structures + Network,https://www.kaggle.com/code/alexchilton/casmi26-lb-0-488-peaks-to-structures-network,Apache-2.0,0.492
+C10,omerfarukmerey,CASMI26 0.500 | APRIOR Stack + FR after P5 Tail,https://www.kaggle.com/code/omerfarukmerey/casmi26-0-500-aprior-stack-fr-after-p5-tail,Apache-2.0,0.500
+C11,jnliang,casmi-e068-keep1f-e180x,https://www.kaggle.com/code/jnliang/casmi-e068-keep1f-e180x,Apache-2.0,0.505
+C12,pablodiegoo,Enveda CASMI26 Starter Notebook,https://www.kaggle.com/code/pablodiegoo/enveda-casmi26-starter-notebook,Apache-2.0,0.506
+C13,ishankarnick,CASMI26 LB 0.509 | 47.7M Virtual Natural Products,https://www.kaggle.com/code/ishankarnick/casmi26-lb-0-509-47-7m-virtual-natural-products,Apache-2.0,0.509
+C14,kozykappa (virtual-tier settings on C13),casmi26-from-0-501-to-0-511-npx-e180x-vt,https://www.kaggle.com/code/kozykappa/casmi26-from-0-501-to-0-511-npx-e180x-vt,Apache-2.0,0.511
+C15,mathleteutd,"CASMI26 | Virtual NPs, Gated Rank 1 + Wider Fill",https://www.kaggle.com/code/mathleteutd/casmi26-virtual-nps-gated-rank-1-wider-fill,Apache-2.0,0.509
+C16,sanpier,CASMI26 LB 0.531 | Neural Rank-1 Swap,https://www.kaggle.com/code/sanpier/casmi26-lb-0-531-neural-rank-1-swap,Apache-2.0,0.531
+C17,cosmorin,casmi26-0532-repro-iter17-keep1,https://www.kaggle.com/code/cosmorin/casmi26-0532-repro-iter17-keep1,Apache-2.0,0.532

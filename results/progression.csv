@@ -1,0 +1,104 @@
+date,phase,configuration,score,base_key,base_score,base_score_source,component
+2026-09-29,own_pipeline,Retrieval with learned re-ranking,0.25,,,none,"mass-window retrieval, library search, LightGBM lambdarank re-ranker"
+2026-09-30,own_pipeline,PubChem candidates and fingerprint network,0.269,,,none,PubChem candidate tier; fingerprint prediction network
+2026-10-01,own_pipeline,Contrastive model and fragment evidence,0.331,,,none,contrastive spectrum-structure model; fragment features; InChIKey14 deduplication
+2026-10-01,own_pipeline,Library search only (diagnostic),0.121,,,none,spectral library search alone
+2026-10-21,own_pipeline,Documentation prior in the ranker,0.325,,,none,PubChem documentation counts as ranker features
+2026-10-21,own_pipeline,Contrastive ensemble and simulator re-scoring,0.359,,,none,three contrastive models; ICEBERG and GLACIER re-scoring of same-formula isomers
+2026-10-21,own_pipeline,Post-hoc documentation prior,0.373,,,none,documentation prior after ranking; ranker trained only on reachable answers
+2026-10-21,integration,Contrastive same-formula re-scoring,0.403,C1,0.456,own_verbatim,"contrastive same-formula re-scoring, strength 0.5"
+2026-10-24,integration,Verbatim base (control),0.456,C1,0.456,own_verbatim,none
+2026-10-24,integration,"Contrastive re-scoring, library matches protected",0.432,C1,0.456,own_verbatim,contrastive same-formula re-scoring where library match < 0.6
+2026-10-24,integration,Contrastive re-scoring of ranks 2-25,0.456,C1,0.456,own_verbatim,"contrastive re-scoring of ranks 2-25, library matches protected"
+2026-10-25,integration,Contrastive ensemble vote,0.466,C2,0.466,published,"contrastive ensemble as a rank-fusion vote, weight 0.15"
+2026-10-25,integration,Contrastive ensemble vote,0.469,C3,0.467,published,"contrastive ensemble as a rank-fusion vote, weight 0.15"
+2026-10-25,integration,Contrastive score in the PubChem channel,0.467,C3,0.467,published,contrastive score in the PubChem-only channel
+2026-10-26,integration,"Contrastive channel score, promotion and vote",0.469,C3,0.467,published,"contrastive channel score, promotion margin 0.1, vote"
+2026-10-26,integration,Contrastive channel score and pool re-rank,0.466,C3,0.467,published,contrastive score in the channel and the main pool re-rank
+2026-10-27,integration,Vote with novel-structure candidates,0.457,C3,0.467,published,contrastive vote; biosynthetic derivatives of library parents
+2026-10-27,integration,Novel candidates with parent consensus,0.467,C3,0.467,published,novel candidates scored by parent consensus
+2026-10-27,integration,Contrastive rank as a fusion term on ranks 2-25,0.472,C4,0.472,published,"four contrastive models as a third fusion term, ranks 2-25"
+2026-10-27,integration,Contrastive vote on the final list,0.472,C4,0.472,published,four contrastive models as a vote on the final list
+2026-10-27,integration,Contrastive rank and forward-model re-rank,0.472,C4,0.472,published,contrastive rank plus contrastive score in the forward-model re-rank
+2026-10-30,integration,"Same-formula overlay, strength 0.5",0.472,C4,0.472,published,"same-formula contrastive overlay for unseen structures, alpha 0.5"
+2026-10-30,integration,"Same-formula overlay, strength 1.0",0.476,C4,0.472,published,"same-formula contrastive overlay for unseen structures, alpha 1.0"
+2026-10-30,integration,"Same-formula overlay, strength 2.0",0.459,C4,0.472,published,"same-formula contrastive overlay for unseen structures, alpha 2.0"
+2026-10-30,integration,Same-formula overlay,0.481,C5,0.477,published,"same-formula contrastive overlay, four models"
+2026-10-30,integration,"Same-formula overlay, seven models",0.475,C5,0.477,published,overlay with three A100-trained contrastive models added
+2026-10-31,integration,Overlay and biosynthetic derivatives,0.478,C5,0.477,published,overlay; derivatives of the best-fitting parents at ranks 3-5
+2026-11-01,integration,Same-formula overlay,0.482,C6,0.479,published,"same-formula contrastive overlay, four models"
+2026-11-02,integration,Same-formula overlay,0.477,C7,0.480,published,"same-formula contrastive overlay, four models"
+2026-11-02,integration,Overlay with MIST cosine,0.474,C7,0.480,published,overlay with released MIST fingerprint cosine
+2026-11-02,integration,Overlay and a de novo structure,0.481,C6,0.479,published,overlay; best FRIGID structure at rank 3
+2026-11-03,integration,Overlay with retrained MIST,0.48,C6,0.479,published,"overlay with retrained MIST encoders, weight 0.5"
+2026-11-04,integration,Overlay and MIST re-sorting,0.486,C6,0.479,published,overlay; training-library candidates of a formula re-sorted by MIST
+2026-11-04,integration,Overlay with fine-tuned MIST,0.482,C6,0.479,published,"overlay with contrastively fine-tuned MIST encoders, weight 0.5"
+2026-11-05,integration,Overlay and library-search swap,0.437,C6,0.479,published,overlay; library-search rank-1 swap at margin 0.4
+2026-11-10,integration,Overlay and MIST re-sorting,0.487,C8,0.487,own_verbatim,overlay; MIST re-sorting; external-library lists untouched
+2026-11-10,integration,Verbatim base (control),0.487,C8,0.487,own_verbatim,none
+2026-11-14,integration,Fine-tuned ICEBERG,0.477,C8,0.487,own_verbatim,ICEBERG fine-tuned on timsTOF spectra with natural-product replay (A100)
+2026-11-14,integration,Fine-tuned GLACIER,0.462,C8,0.487,own_verbatim,GLACIER fine-tuned on timsTOF spectra with natural-product replay (A100)
+2026-11-14,integration,Isomer swap rule E:gl,0.491,C8,0.487,own_verbatim,rank 1/2 swap in class E where GLACIER prefers rank 2
+2026-11-14,integration,Swap rule E judged by fine-tuned GLACIER,0.462,C8,0.487,own_verbatim,fine-tuned GLACIER and swap rule E
+2026-11-14,integration,Fine-tuned simulators and swap rule E,0.461,C8,0.487,own_verbatim,both fine-tuned simulators and swap rule E
+2026-11-15,integration,"Swap rules E:gl, O:neural>0.1",0.456,C8,0.487,own_verbatim,"swap rule E:gl; class O swap by the neural ensemble, margin 0.1"
+2026-11-15,integration,"Swap rules E:gl, E:neural",0.487,C8,0.487,own_verbatim,swap rule E:gl; rest of class E by the neural ensemble
+2026-11-15,integration,"Swap rules E:gl, O:neural>0.5",0.421,C8,0.487,own_verbatim,"swap rule E:gl; class O swap by the neural ensemble, margin 0.5"
+2026-11-15,integration,"Isomer swap rules E:gl, O:gl>0.1",0.495,C8,0.487,own_verbatim,"isomer swap rules E:gl, O:gl>0.1"
+2026-11-15,integration,"Swap rules E:gl, O:gl and neural",0.483,C8,0.487,own_verbatim,class O swap when GLACIER and the neural ensemble agree
+2026-11-16,integration,"Isomer swap rules E:gl, O:gl>0.1",0.499,C9,0.492,published,"isomer swap rules E:gl, O:gl>0.1"
+2026-11-16,integration,"Swap rules, popularity re-rank 0.25",0.482,C8,0.487,own_verbatim,"isomer swap rules E:gl, O:gl>0.1; base popularity weight 0.15 to 0.25"
+2026-11-16,integration,"Swap rules, class O margin 0.05",0.495,C8,0.487,own_verbatim,swap rules with class O margin 0.05
+2026-11-16,integration,"Swap rules, base GLACIER weight 0.5",0.45,C8,0.487,own_verbatim,"isomer swap rules E:gl, O:gl>0.1; base GLACIER weight 1.0 to 0.5"
+2026-11-16,integration,"Swap rules, base ICEBERG weight 0.5",0.495,C8,0.487,own_verbatim,"isomer swap rules E:gl, O:gl>0.1; base ICEBERG weight 1.0 to 0.5"
+2026-11-17,integration,"Swap rules, library gate",0.495,C9,0.492,published,no swap where library match >= 0.9
+2026-11-17,integration,"Swap rules, same-formula gate",0.499,C9,0.492,published,swap only when ranks 1 and 2 share a formula
+2026-11-17,integration,"Swap rules, consensus gate",0.499,C9,0.492,published,no class O swap where both engines chose the leader
+2026-11-17,integration,"Swap rules, neural agreement on O",0.495,C9,0.492,published,class O swap needs neural agreement
+2026-11-17,integration,Swap rules and fragment swaps,0.484,C9,0.492,published,"isomer swap rules E:gl, O:gl>0.1; fragment-explanation swaps, margin 0.095"
+2026-11-18,integration,"Swap rules, fusion weight 0.8",0.461,C9,0.492,published,"isomer swap rules E:gl, O:gl>0.1; base fusion weight 0.6 to 0.8"
+2026-11-18,integration,"Swap rules, fusion weight 0.4",0.487,C9,0.492,published,"isomer swap rules E:gl, O:gl>0.1; base fusion weight 0.6 to 0.4"
+2026-11-18,integration,"Swap rules, popularity re-rank 0.10",0.496,C9,0.492,published,"isomer swap rules E:gl, O:gl>0.1; base popularity weight 0.15 to 0.10"
+2026-11-18,integration,"Swap rules, fusion rank constant 2",0.481,C9,0.492,published,"isomer swap rules E:gl, O:gl>0.1; base rank constant 3 to 2"
+2026-11-19,integration,Swap rules and E:main,0.495,C9,0.492,published,"isomer swap rules E:gl, O:gl>0.1; class E swap by engine 2"
+2026-11-19,integration,"Swap rules, parallax gate off",0.495,C9,0.492,published,"isomer swap rules E:gl, O:gl>0.1; base neural gate off"
+2026-11-19,integration,"Swap rules, GLACIER breaks ties",0.499,C9,0.492,published,"isomer swap rules E:gl, O:gl>0.1; GLACIER wins exact ties"
+2026-11-19,integration,"Swap rules, network threshold 0.5",0.494,C9,0.492,published,"isomer swap rules E:gl, O:gl>0.1; base network edge threshold 0.6 to 0.5"
+2026-11-19,integration,"Swap rules, class O margin 0.2",0.499,C9,0.492,published,swap rules with class O margin 0.2
+2026-11-21,integration,Swap rules and PubChem-isomer insertion,0.501,C9,0.492,published,"isomer swap rules E:gl, O:gl>0.1; PubChem isomers ranked by our MIST then ICEBERG, inserted at rank 3"
+2026-11-21,integration,"PubChem-isomer insertion, 300 candidates",0.501,C9,0.492,published,PubChem-isomer insertion with 300 candidates
+2026-11-22,integration,"PubChem-isomer insertion, three formulas",0.501,C9,0.492,published,PubChem-isomer insertion over three formulas
+2026-11-22,integration,"PubChem-isomer insertion, all molecules",0.501,C9,0.492,published,PubChem-isomer insertion including library-matched molecules
+2026-11-22,integration,"Isomer swap rules E:gl, O:gl>0.1",0.504,C10,0.500,published,"isomer swap rules E:gl, O:gl>0.1"
+2026-11-23,integration,Swap rules and PubChem-isomer insertion,0.501,C10,0.500,published,"isomer swap rules E:gl, O:gl>0.1; PubChem-isomer insertion"
+2026-11-23,integration,"Isomer swap rules E:gl, O:gl>0.1",0.509,C11,0.505,published,"isomer swap rules E:gl, O:gl>0.1"
+2026-11-24,integration,"Isomer swap rules E:gl, O:gl>0.1",0.506,C12,0.506,published,"isomer swap rules E:gl, O:gl>0.1"
+2026-11-24,integration,Swap rules and D:gl,0.509,C11,0.505,published,"isomer swap rules E:gl, O:gl>0.1; class D swap by GLACIER"
+2026-11-24,integration,"Swap rules, demotion at rank 1",0.502,C11,0.505,published,"isomer swap rules E:gl, O:gl>0.1; base synthetic-structure demotion applied at rank 1"
+2026-11-25,integration,"Isomer swap rules E:gl, O:gl>0.1",0.513,C13,0.509,published,"isomer swap rules E:gl, O:gl>0.1"
+2026-11-25,integration,"Swap rules, prior may move rank 1",0.513,C13,0.509,published,"isomer swap rules E:gl, O:gl>0.1; base prior may move rank 1"
+2026-11-25,integration,"Swap rules, virtual-tier bar 1.25",0.513,C13,0.509,published,"isomer swap rules E:gl, O:gl>0.1; base virtual-tier rank-1 bar 1.5 to 1.25"
+2026-11-25,integration,Swap rules and family prior,0.513,C13,0.509,published,"isomer swap rules E:gl, O:gl>0.1; natural-product family prior on ranks 2-25"
+2026-11-26,integration,"Isomer swap rules E:gl, O:gl>0.1",0.513,C15,0.509,published,"isomer swap rules E:gl, O:gl>0.1"
+2026-11-28,integration,Swap rules and isomer re-judge (ranker v5),0.513,C13,0.509,published,"isomer swap rules E:gl, O:gl>0.1; isomer re-judge, ranker v5, cut 8.5"
+2026-11-28,integration,Swap rules and re-judge gate p>=0.95 (v6),0.513,C13,0.509,published,"isomer swap rules E:gl, O:gl>0.1; isomer re-judge, ranker v6, gate p >= 0.95"
+2026-11-28,integration,Swap rules and re-judge gate p>=0.90 (v6),0.513,C13,0.509,published,"isomer swap rules E:gl, O:gl>0.1; isomer re-judge, ranker v6, gate p >= 0.90"
+2026-11-29,integration,"Isomer swap rules E:gl, O:gl>0.1",0.515,C14,0.511,published,"isomer swap rules E:gl, O:gl>0.1"
+2026-11-30,integration,Swap rules and re-judge gate p>=0.85 (v7),0.513,C13,0.509,published,"isomer swap rules E:gl, O:gl>0.1; isomer re-judge, ranker v7, gate p >= 0.85"
+2026-11-30,integration,Swap rules and re-judge gate p>=0.80 (v7),0.513,C13,0.509,published,"isomer swap rules E:gl, O:gl>0.1; isomer re-judge, ranker v7, gate p >= 0.80"
+2026-12-01,integration,Swap rules and re-judge gate p>=0.92 (v7),0.515,C14,0.511,published,"isomer swap rules E:gl, O:gl>0.1; isomer re-judge, ranker v7, gate p >= 0.92"
+2026-12-01,integration,Swap rules and re-judge gate p>=0.85 (v7),0.515,C14,0.511,published,"isomer swap rules E:gl, O:gl>0.1; isomer re-judge, ranker v7, gate p >= 0.85"
+2026-12-06,integration,Swap rules and re-judge gate p>=0.92 (v7),0.513,C13,0.509,published,"isomer swap rules E:gl, O:gl>0.1; isomer re-judge, ranker v7, gate p >= 0.92"
+2026-12-06,integration,"Swap rules, wider library rule and MIST overlay",0.505,C13,0.509,published,"isomer swap rules E:gl, O:gl>0.1; external-library threshold 0.7; MIST overlay"
+2026-12-07,integration,Swap rules and derivatives of PubChem parents,0.481,C13,0.509,published,"isomer swap rules E:gl, O:gl>0.1; two derivatives of PubChem parents at rank 3"
+2026-12-07,integration,GLACIER isomer swap rules,0.531,C16,0.531,own_verbatim,"isomer swap rules E:gl, O:gl>0.1"
+2026-12-07,integration,Verbatim base (control),0.531,C16,0.531,own_verbatim,none
+2026-12-07,integration,"Swap rules, neural swap on 30 lists",0.531,C16,0.531,own_verbatim,"isomer swap rules E:gl, O:gl>0.1; neural rank-1 swap on 30 simulator-blind lists"
+2026-12-08,integration,Swap rules and neural swap arm b,0.531,C16,0.531,own_verbatim,"isomer swap rules E:gl, O:gl>0.1; neural rank-1 swap re-run on simulator-scored lists"
+2026-12-10,integration,"Swap rules, arm b, 30 lists",0.531,C16,0.531,own_verbatim,"isomer swap rules E:gl, O:gl>0.1; arm b; neural swap on 30 lists"
+2026-12-10,integration,"Swap rules, arm b, 30 lists",0.532,C17,0.532,own_verbatim,"isomer swap rules E:gl, O:gl>0.1; arm b; neural swap on 30 lists"
+2026-12-10,integration,Verbatim base (control),0.532,C17,0.532,own_verbatim,none
+2026-12-11,integration,Arm b after the fusion and GLACIER swaps,0.532,C17,0.532,own_verbatim,"isomer swap rules E:gl, O:gl>0.1; arm b after the ranks 2-25 fusion"
+2026-12-11,integration,Twelve-scorer unanimity swap at rank 2,0.532,C17,0.532,own_verbatim,rank 2 takes rank 1 when all twelve scorers prefer it
+2026-12-11,integration,"Arm b, GLACIER swaps and unanimity swap",0.532,C17,0.532,own_verbatim,"isomer swap rules E:gl, O:gl>0.1; arm b after the fusion; twelve-scorer unanimity swap"
+2026-12-12,integration,Arm b at fused margin >= 1.25,0.531,C17,0.532,own_verbatim,arm b on every list whose fused margin reaches 1.25
