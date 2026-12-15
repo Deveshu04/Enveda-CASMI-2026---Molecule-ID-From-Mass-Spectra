@@ -5,7 +5,8 @@ import importlib.util
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
-FIGURES = ["fig2_progression", "fig3_contribution", "fig4_benchmark", "fig5_threshold", "fig6_timeline"]
+FIGURES = ["fig2_progression", "fig3_contribution", "fig4_benchmark", "fig5_threshold", "fig6_timeline",
+           "fig7_public_private"]
 OUTPUTS = [f"{f}.{ext}" for f in FIGURES for ext in ("png", "svg")] + ["table1_results.md"]
 
 
@@ -40,5 +41,5 @@ def test_committed_figures_current(tmp_path):
 
 def test_table_rows():
     table = (REPO / "figures" / "table1_results.md").read_text(encoding="utf-8")
-    assert "| Own pipeline | Post-hoc documentation prior | | 0.373 |" in table
+    assert "| Own pipeline | Post-hoc documentation prior | | 0.373 | 0.364 | | |" in table
     assert "0.532" in table and "C17" in table

@@ -18,7 +18,7 @@ def text(p):
 def test_figure_refs_exist():
     allmd = "\n".join(text(p) for p in DOCS)
     cited = {int(n) for n in re.findall(r"\bFig\. (\d+)", allmd)}
-    assert cited == {1, 2, 3, 4, 5, 6}
+    assert cited == {1, 2, 3, 4, 5, 6, 7}
     for n in cited:
         assert list((REPO / "figures").glob(f"fig{n}_*")), n
         assert re.search(rf"^Figure {n}\. ", allmd, re.M), f"caption of Figure {n}"

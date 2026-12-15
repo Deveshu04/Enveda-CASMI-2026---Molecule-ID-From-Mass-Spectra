@@ -10,18 +10,21 @@ any database. This repository documents eleven weeks of work on that problem in 
 [[Healey2026]](docs/references.md#healey2026): a retrieval and learned re-ranking pipeline written from scratch (MRR@25 0.373
 on the hidden test set), contrastive spectrum–structure encoders, re-scoring of same-formula isomers with spectrum simulators,
 an isomer re-judge ranker trained only on molecules its models never saw, a benchmark of rank-1 swap rules on unseen
-molecules, and the A100 campaign system that trained the models. Attached to community pipelines, our components added
-+0.002 to +0.009 to eleven of seventeen of them; the reference configuration scores 0.532 on the scored part of the hidden
-test set, the same as community pipeline C17 alone. Every hidden-test-set score, Table 1 and every figure are drawn from the
-tables in [`results/`](results/README.md); offline measurements name the script that produced them. Negative results are
-reported with the positive ones.
+molecules, and the A100 campaign system that trained the models. The final configuration scored **0.532 public and 0.384
+private** (293rd of 7,425 teams). The gap between those two numbers is the main result: our components were worth 0.000 on
+the public split and +0.014 on the private one, and the community's entire public climb from 0.487 to 0.532 was worth
++0.012 private. Every score, Table 1 and every figure are drawn from the tables in [`results/`](results/README.md); offline
+measurements name the script that produced them. Negative results are reported with the positive ones.
 
 ## Highlights
 
 - **A complete pipeline from scratch** (Section 2): candidate retrieval by mass, library search, a fingerprint network, a
   contrastive model, fragment evidence and a LightGBM re-ranker, from 0.250 to 0.373 in six versions.
 - **Isomer swap rules judged by a spectrum simulator** (Section 4): +0.004 to +0.008 on seven of the ten community pipelines
-  they were added to (no change on C12, C16 and C17), from a rule with two parameters.
+  they were added to, from a rule with two parameters. On the pipelines where they read 0.000 publicly they were still
+  worth +0.014 privately.
+- **The public split stopped carrying information** (Section 1, Fig. 2 and Fig. 7): our own pipeline, abandoned at 0.373
+  public, scored 0.364 private against 0.370 for the 0.532 stack that replaced it.
 - **Measured on molecules the models never saw** (Sections 3, 5, 7): structure-cluster folds, out-of-fold encoders, a
   re-judge ranker trained only on such molecules, a retrieval benchmark that exposed released encoders' memorisation of
   their training structures (Section 3), and a benchmark of rank-1 swap rules with held-out scorer checkpoints (Section 7).
@@ -74,40 +77,43 @@ ranks 1 and 2 of the final list.
 
 ## Results
 
-Table 1. MRR@25 on the scored part of the hidden test set. Own pipeline: each version that improved on the previous best.
-Integration: for each community pipeline (base, see Credits), the first of our configurations that reached our best score on
-it, against the base's score from our unchanged run of it or, where marked, its published score. The reference configuration
-of Section 6 is a later configuration on C17 with the same score.
+Table 1. MRR@25 on the hidden test set, public split (about 31% of it, visible during the competition) and private split
+(about 69%, revealed at the end). Own pipeline: each version that improved on the previous public best. Integration: for each
+community pipeline (base, see Credits), the first of our configurations that reached our best public score on it, against
+that base's own score. A star marks a base score from our own unchanged run of it; the rest are the authors' published
+public scores, for which we have no private figure. Selection during the competition could only use the public column.
 
-| Stage | Configuration | Base | MRR@25 | Base MRR@25 | Gain |
-|---|---|---|---|---|---|
-| Own pipeline | Retrieval with learned re-ranking | | 0.250 | | |
-| Own pipeline | PubChem candidates and fingerprint network | | 0.269 | | |
-| Own pipeline | Contrastive model and fragment evidence | | 0.331 | | |
-| Own pipeline | Contrastive ensemble and simulator re-scoring | | 0.359 | | |
-| Own pipeline | Post-hoc documentation prior | | 0.373 | | |
-| Integration | Contrastive re-scoring of ranks 2-25 | C1 | 0.456 | 0.456 | +0.000 |
-| Integration | Contrastive ensemble vote | C2 | 0.466 | 0.466 (published) | +0.000 |
-| Integration | Contrastive ensemble vote | C3 | 0.469 | 0.467 (published) | +0.002 |
-| Integration | Same-formula overlay, strength 1.0 | C4 | 0.476 | 0.472 (published) | +0.004 |
-| Integration | Same-formula overlay | C5 | 0.481 | 0.477 (published) | +0.004 |
-| Integration | Overlay and MIST re-sorting | C6 | 0.486 | 0.479 (published) | +0.007 |
-| Integration | Same-formula overlay | C7 | 0.477 | 0.480 (published) | -0.003 |
-| Integration | Isomer swap rules E:gl, O:gl>0.1 | C8 | 0.495 | 0.487 | +0.008 |
-| Integration | Swap rules and PubChem-isomer insertion | C9 | 0.501 | 0.492 (published) | +0.009 |
-| Integration | Isomer swap rules E:gl, O:gl>0.1 | C10 | 0.504 | 0.500 (published) | +0.004 |
-| Integration | Isomer swap rules E:gl, O:gl>0.1 | C11 | 0.509 | 0.505 (published) | +0.004 |
-| Integration | Isomer swap rules E:gl, O:gl>0.1 | C12 | 0.506 | 0.506 (published) | +0.000 |
-| Integration | Isomer swap rules E:gl, O:gl>0.1 | C13 | 0.513 | 0.509 (published) | +0.004 |
-| Integration | Isomer swap rules E:gl, O:gl>0.1 | C14 | 0.513 | 0.509 (published) | +0.004 |
-| Integration | Isomer swap rules E:gl, O:gl>0.1 | C15 | 0.515 | 0.511 (published) | +0.004 |
-| Integration | GLACIER isomer swap rules | C16 | 0.531 | 0.531 | +0.000 |
-| Integration | Swap rules, arm b, 30 lists | C17 | 0.532 | 0.532 | +0.000 |
+| Stage | Configuration | Base | Public | Private | Base public | Base private |
+|---|---|---|---|---|---|---|
+| Own pipeline | Retrieval with learned re-ranking | | 0.250 | 0.256 | | |
+| Own pipeline | PubChem candidates and fingerprint network | | 0.269 | 0.265 | | |
+| Own pipeline | Contrastive model and fragment evidence | | 0.331 | 0.313 | | |
+| Own pipeline | Contrastive ensemble and simulator re-scoring | | 0.359 | 0.351 | | |
+| Own pipeline | Post-hoc documentation prior | | 0.373 | 0.364 | | |
+| Integration | Contrastive re-scoring of ranks 2-25 | C1 | 0.456 | 0.361 | 0.456 | 0.357 |
+| Integration | Contrastive ensemble vote | C2 | 0.466 | 0.355 | 0.466* |  |
+| Integration | Contrastive ensemble vote | C3 | 0.469 | 0.356 | 0.467* |  |
+| Integration | Same-formula overlay, strength 1.0 | C4 | 0.476 | 0.35 | 0.472* |  |
+| Integration | Same-formula overlay | C5 | 0.481 | 0.35 | 0.477* |  |
+| Integration | Overlay and MIST re-sorting | C6 | 0.486 | 0.353 | 0.479* |  |
+| Integration | Same-formula overlay | C7 | 0.477 | 0.354 | 0.480* |  |
+| Integration | Isomer swap rules E:gl, O:gl>0.1 | C8 | 0.495 | 0.354 | 0.487 | 0.358 |
+| Integration | Swap rules and PubChem-isomer insertion | C9 | 0.501 | 0.346 | 0.492* |  |
+| Integration | Isomer swap rules E:gl, O:gl>0.1 | C10 | 0.504 | 0.365 | 0.500* |  |
+| Integration | Isomer swap rules E:gl, O:gl>0.1 | C11 | 0.509 | 0.362 | 0.505* |  |
+| Integration | Isomer swap rules E:gl, O:gl>0.1 | C12 | 0.506 | 0.36 | 0.506* |  |
+| Integration | Isomer swap rules E:gl, O:gl>0.1 | C13 | 0.513 | 0.36 | 0.509* |  |
+| Integration | Isomer swap rules E:gl, O:gl>0.1 | C14 | 0.513 | 0.354 | 0.509* |  |
+| Integration | Isomer swap rules E:gl, O:gl>0.1 | C15 | 0.515 | 0.36 | 0.511* |  |
+| Integration | GLACIER isomer swap rules | C16 | 0.531 | 0.362 | 0.531 | 0.364 |
+| Integration | Swap rules, arm b, 30 lists | C17 | 0.532 | 0.377 | 0.532 | 0.370 |
 
 ![Figure 2](figures/fig2_progression.png)
 
-Figure 2. Every configuration we evaluated on the hidden test set over time (points), our best so far (blue) and the
-strongest community pipeline we had built on by then (orange). The shaded period is our own pipeline alone.
+Figure 2. Every configuration we evaluated over time (points, public split), our best so far on the public split (blue),
+the strongest community pipeline we had built on by then (orange), and our best so far on the private split (green), which
+nobody could see until the competition closed. The public line climbs by 0.159 after mid-October; the private line moves by
+0.022 over the same period. The shaded band is our own pipeline, before any public notebook.
 
 ![Figure 3](figures/fig3_contribution.png)
 
@@ -119,8 +125,16 @@ the right column is our best gain over the base.
 
 Figure 6. Timeline of the six lines of work.
 
-Figures 4 and 5, the benchmark on unseen molecules, are in [Section 7](docs/07-unseen-molecule-benchmark.md). Scores on the
-full hidden test set will be added to `results/` when they are released.
+![Figure 7](figures/fig7_public_private.png)
+
+Figure 7. Every configuration on both splits. The public axis spans 0.41, the private axis 0.26, and at the right-hand end
+the points pile into a vertical column: the configurations that all scored 0.531 or 0.532 publicly range from 0.362 to 0.386
+privately, about three molecules of real difference with no public signal to distinguish them. Our selected submission and
+our best private submission, which we did not select, are both in that column.
+
+Figures 4 and 5, the benchmark on unseen molecules, are in [Section 7](docs/07-unseen-molecule-benchmark.md). The private
+ranking was still provisional when these numbers were taken: the scores themselves are final, and only positions can move,
+if a team is removed for a rules violation.
 
 ## Repository layout
 
@@ -152,7 +166,8 @@ notebook or job that trains them.
 
 ## Limitations
 
-- Hidden-test-set scores come from about 130 molecules; a difference of 0.008 is one molecule.
+- Public-split scores come from about 130 molecules, where a difference of 0.008 is one molecule. Every selection we made
+  during the competition used that split, and Fig. 7 shows how little it resolved at the top.
 - Most offline measurements use held-out training molecules; `enveda-np-examples` (250 molecules) is the only set that
   matches the test set on both instrument and chemistry, and it may be easier than the hidden molecules.
 - The reference configuration is a community pipeline with our cells appended; its rebuild commands were not re-run from

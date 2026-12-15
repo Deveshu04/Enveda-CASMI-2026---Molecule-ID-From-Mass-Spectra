@@ -1,7 +1,9 @@
 # 9. What did not work
 
-Ideas that were built, measured and rejected. Hidden-set scores are from `results/progression.csv`; "base" is the community
-pipeline the change was added to, or our own configuration where stated.
+Ideas that were built, measured and rejected. Scores are from `results/progression.csv` and are public-split unless stated;
+"base" is the community pipeline the change was added to, or our own configuration where stated. Every rejection below was
+decided on the public split, which Section 1 shows was a poor guide at the top of the range. The last row is one we now know
+we got wrong.
 
 | Idea | Measurement | Result |
 |---|---|---|
@@ -20,12 +22,14 @@ pipeline the change was added to, or our own configuration where stated.
 | Isomer re-judge ranker | hidden test set, bases C13 and C15 | unchanged, with an unresolved self-test failure (Section 5) |
 | Neural rank-1 swap on 30 instead of 15 simulator-blind lists | hidden test set, base C16 | unchanged (0.531) |
 | Twelve-scorer unanimity swap | hidden test set, base C17 | unchanged (0.532) |
-| Arm b without a cap, at fused margin 1.25 | unseen-molecule benchmark +0.67 to +1.86; hidden test set base C17 | 0.532 → 0.531 (Section 7) |
+| Arm b without a cap, at fused margin 1.25 | unseen-molecule benchmark +0.67 to +1.86; base C17 | public 0.532 → 0.531, but private 0.384 → 0.386. Not a negative result after all: our best submission, rejected on its public score (Section 7) |
 
 Three patterns run through the table:
 
-1. **Offline gains on our validation molecules did not transfer** when the validation chemistry differed from the hidden
-   set (fine-tuned simulators, the uncapped swap) or when the models had seen the validation structures (released encoders).
+1. **Offline gains did not transfer when the validation set was wrong for the question**, either because its chemistry
+   differed from the hidden set (fine-tuned simulators) or because the models had already seen its structures (released
+   encoders). The one measurement built on genuinely unseen molecules, the swap benchmark of Section 7, turned out to be
+   right where the public split was wrong.
 2. **Rank-1 changes are expensive.** With about eight right leaders for every answer at rank 2, every rule that moved rank 1
    on many lists lost; the rules that won (Section 4) touched few lists and used a simulator rather than the pipelines' own
    neural scorers.

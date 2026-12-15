@@ -36,10 +36,21 @@ stereochemistry) equals that of the answer after RDKit [[RDKit]](references.md#r
 
 ## How results were measured
 
-Every score in this repository labelled "hidden test set" is MRR@25 of a complete notebook run on the challenge's hidden test
-set. During development only a fixed part of that set was scored, about 130 of the about 400 molecules, so one molecule
-moved to rank 1 changes a score by about 0.008, and a difference of 0.001 to 0.003 is within the noise of a single molecule
-changing rank. Scores on the full set are added to `results/` when they are released.
+Every score in this repository is MRR@25 of a complete notebook run on the challenge's hidden test set, on one of two splits:
+
+- the **public split**, about 31% of the set (roughly 130 molecules), scored throughout the competition and the only thing
+  any selection could use. One molecule moved to rank 1 is worth about 0.008 there, so a difference of 0.001 to 0.003 is
+  one molecule shifting a rank or two.
+- the **private split**, the remaining 69%, revealed only after the deadline.
+
+`results/progression.csv` carries both for every configuration we ran. The private ranking was still provisional when these
+numbers were taken: the scores themselves are final, and only positions can move, if a team is removed for a rules
+violation.
+
+The two splits disagree sharply at the top. Our selected configuration scored 0.532 public and 0.384 private, 293rd of 7,425
+teams. The components we added to it were worth nothing on the public split and +0.014 on the private one, and our own
+pipeline, abandoned at 0.373 public, scored 0.364 private against 0.370 for the stack that replaced it (Fig. 2, Fig. 7).
+Everything below that was measured on the public split should be read with that in mind.
 
 Diagnostic evaluations on the scored part estimated that our best lists held the correct structure at rank 1 for about 62,
 at rank 2 for about 8, and nowhere in the list for about 50 of every 127 molecules. Two consequences shape most of the work

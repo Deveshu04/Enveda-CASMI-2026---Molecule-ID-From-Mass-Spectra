@@ -66,8 +66,11 @@ def fig2_progression(p, out):
     integ = p[p.phase == "integration"]
     base = integ.base_score.astype(float).cummax()
     ax.step(integ.date, base, where="post", color=ORANGE, lw=2, label="Strongest community pipeline we built on", zorder=3)
+    priv = pd.to_numeric(o.private).cummax()
+    ax.step(o.date, priv, where="post", color=AQUA, lw=2, label="Our best so far, private split (unseen at the time)", zorder=3)
     ax.annotate("0.373", (own_end, 0.373), xytext=(-30, 8), textcoords="offset points", color=INK, fontsize=8.5)
     ax.annotate(f"{best.iloc[-1]:.3f}", (o.date.iloc[-1], best.iloc[-1]), xytext=(6, -3), textcoords="offset points", color=INK, fontsize=8.5)
+    ax.annotate(f"{priv.iloc[-1]:.3f}", (o.date.iloc[-1], priv.iloc[-1]), xytext=(6, -3), textcoords="offset points", color=INK, fontsize=8.5)
     ax.set_ylim(0.1, 0.56)
     ax.set_ylabel("MRR@25, hidden test set")
     ax.xaxis.set_major_formatter(mdates.DateFormatter("%d %b"))
@@ -158,19 +161,43 @@ def fig6_timeline(w, out):
     return save(fig, out, "fig6_timeline")
 
 
+def fig7_public_private(p, out):
+    p = p.assign(score=pd.to_numeric(p.score), private=pd.to_numeric(p.private))
+    own, integ = p[p.phase == "own_pipeline"], p[p.phase == "integration"]
+    fig, ax = plt.subplots(figsize=(7.5, 4.6))
+    ax.scatter(integ.score, integ.private, s=22, color=BLUE, alpha=0.45, lw=0, label="On a community pipeline")
+    ax.scatter(own.score, own.private, s=34, color=ORANGE, lw=0, label="Our own pipeline")
+    sel = p[p.configuration == "Arm b, GLACIER swaps and unanimity swap"]
+    best = p.loc[p.private.idxmax()]
+    ax.scatter(sel.score, sel.private, s=70, facecolor="none", edgecolor=INK, lw=1.6, zorder=4)
+    ax.annotate("selected\n0.532 / 0.384", (float(sel.score.iloc[0]), float(sel.private.iloc[0])), xytext=(-74, -22),
+                textcoords="offset points", fontsize=8.5, color=INK)
+    ax.scatter([best.score], [best.private], s=70, facecolor="none", edgecolor=UP, lw=1.6, zorder=4)
+    ax.annotate("best private, not selected\n0.531 / 0.386", (float(best.score), float(best.private)), xytext=(-150, 6),
+                textcoords="offset points", fontsize=8.5, color=UP)
+    ax.annotate("our own pipeline\n0.373 / 0.364", (0.373, 0.364), xytext=(-18, -36), textcoords="offset points",
+                fontsize=8.5, color=ORANGE)
+    ax.set_xlabel("MRR@25, public split (about 31% of the hidden set)")
+    ax.set_ylabel("MRR@25, private split (about 69%)")
+    ax.legend(loc="upper left", fontsize=8.5)
+    return save(fig, out, "fig7_public_private")
+
+
 def table1(p, out):
-    lines = ["| Stage | Configuration | Base | MRR@25 | Base MRR@25 | Gain |", "|---|---|---|---|---|---|"]
+    lines = ["| Stage | Configuration | Base | Public | Private | Base public | Base private |",
+             "|---|---|---|---|---|---|---|"]
     own = p[p.phase == "own_pipeline"].copy()
     own = own[own.score.astype(float) >= own.score.astype(float).cummax()]
-    lines += [f"| Own pipeline | {r.configuration} | | {float(r.score):.3f} | | |" for r in own.itertuples()]
+    lines += [f"| Own pipeline | {r.configuration} | | {float(r.score):.3f} | {r.private} | | |" for r in own.itertuples()]
     integ = p[(p.phase == "integration") & (p.component != "none")].copy()
     integ["score"] = integ.score.astype(float)
     for key in dict.fromkeys(integ.base_key):
         rows = integ[integ.base_key == key]
         r = rows.loc[rows.score.idxmax()]
         base = float(r.base_score)
-        mark = "" if r.base_score_source == "own_verbatim" else " (published)"
-        lines.append(f"| Integration | {r.configuration} | {key} | {r.score:.3f} | {base:.3f}{mark} | {r.score - base:+.3f} |")
+        mark = "" if r.base_score_source == "own_verbatim" else "*"
+        bp = f"{float(r.base_private):.3f}" if r.base_private else "" 
+        lines.append(f"| Integration | {r.configuration} | {key} | {r.score:.3f} | {r.private} | {base:.3f}{mark} | {bp} |")
     path = out / "table1_results.md"
     path.write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
     return [path]
@@ -182,7 +209,7 @@ def main(out=REPO / "figures"):
     p, bases = load("progression.csv"), load("bases.csv")
     written = fig2_progression(p, out) + fig3_contribution(p, bases, out)
     written += fig4_benchmark(load("benchmark_scorers.csv"), out) + fig5_threshold(load("benchmark_threshold.csv"), out)
-    written += fig6_timeline(load("workstreams.csv"), out) + table1(p, out)
+    written += fig6_timeline(load("workstreams.csv"), out) + fig7_public_private(p, out) + table1(p, out)
     return written
 
 

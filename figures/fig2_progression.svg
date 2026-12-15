@@ -439,42 +439,90 @@ L 467.622607 21.373357
 L 467.622607 21.373357 
 " clip-path="url(#pc88a4c290f)" style="fill: none; stroke: #f47230; stroke-width: 2; stroke-linecap: square"/>
    </g>
+   <g id="line2d_19">
+    <path d="M 72.483851 161.082157 
+L 77.823563 161.082157 
+L 77.823563 156.526435 
+L 83.163276 156.526435 
+L 83.163276 132.229252 
+L 83.163276 132.229252 
+L 189.957535 132.229252 
+L 189.957535 106.413496 
+L 189.957535 106.413496 
+L 360.828348 106.413496 
+L 360.828348 106.413496 
+L 360.828348 105.907304 
+L 371.507774 105.907304 
+L 371.507774 105.907304 
+L 371.507774 105.401113 
+L 371.507774 105.401113 
+L 392.866626 105.401113 
+L 392.866626 105.401113 
+L 392.866626 104.894922 
+L 403.546052 104.894922 
+L 403.546052 104.894922 
+L 403.546052 103.376348 
+L 456.943181 103.376348 
+L 456.943181 103.376348 
+L 456.943181 99.833009 
+L 462.282894 99.833009 
+L 462.282894 99.833009 
+L 462.282894 96.28967 
+L 467.622607 96.28967 
+L 467.622607 95.277287 
+L 467.622607 95.277287 
+" clip-path="url(#pc88a4c290f)" style="fill: none; stroke: #00b894; stroke-width: 2; stroke-linecap: square"/>
+   </g>
    <g id="text_15">
     <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #191919" x="159.957535" y="93.857774" transform="rotate(-0 159.957535 93.857774)">0.373</text>
    </g>
    <g id="text_16">
     <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #191919" x="473.622607" y="24.373357" transform="rotate(-0 473.622607 24.373357)">0.532</text>
    </g>
+   <g id="text_17">
+    <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #191919" x="473.622607" y="98.277287" transform="rotate(-0 473.622607 98.277287)">0.386</text>
+   </g>
    <g id="legend_1">
     <g id="PathCollection_2">
      <g>
-      <use xlink:href="#mb353ef81f9" x="287.183359" y="202.62343" style="fill: #257de0; fill-opacity: 0.45"/>
+      <use xlink:href="#mb353ef81f9" x="255.3575" y="189.872766" style="fill: #257de0; fill-opacity: 0.45"/>
      </g>
     </g>
-    <g id="text_17">
-     <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #191919" x="302.483359" y="204.85468" transform="rotate(-0 302.483359 204.85468)">Each configuration we evaluated</text>
-    </g>
-    <g id="line2d_19">
-     <path d="M 278.683359 214.630344 
-L 287.183359 214.630344 
-L 287.183359 214.630344 
-L 295.683359 214.630344 
-L 295.683359 214.630344 
-" style="fill: none; stroke: #257de0; stroke-width: 2; stroke-linecap: square"/>
-    </g>
     <g id="text_18">
-     <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #191919" x="302.483359" y="217.605344" transform="rotate(-0 302.483359 217.605344)">Our best so far</text>
+     <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #191919" x="270.6575" y="192.104016" transform="rotate(-0 270.6575 192.104016)">Each configuration we evaluated</text>
     </g>
     <g id="line2d_20">
-     <path d="M 278.683359 227.381008 
-L 287.183359 227.381008 
-L 287.183359 227.381008 
-L 295.683359 227.381008 
-L 295.683359 227.381008 
-" style="fill: none; stroke: #f47230; stroke-width: 2; stroke-linecap: square"/>
+     <path d="M 246.8575 201.87968 
+L 255.3575 201.87968 
+L 255.3575 201.87968 
+L 263.8575 201.87968 
+L 263.8575 201.87968 
+" style="fill: none; stroke: #257de0; stroke-width: 2; stroke-linecap: square"/>
     </g>
     <g id="text_19">
-     <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #191919" x="302.483359" y="230.356008" transform="rotate(-0 302.483359 230.356008)">Strongest community pipeline we built on</text>
+     <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #191919" x="270.6575" y="204.85468" transform="rotate(-0 270.6575 204.85468)">Our best so far</text>
+    </g>
+    <g id="line2d_21">
+     <path d="M 246.8575 214.630344 
+L 255.3575 214.630344 
+L 255.3575 214.630344 
+L 263.8575 214.630344 
+L 263.8575 214.630344 
+" style="fill: none; stroke: #f47230; stroke-width: 2; stroke-linecap: square"/>
+    </g>
+    <g id="text_20">
+     <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #191919" x="270.6575" y="217.605344" transform="rotate(-0 270.6575 217.605344)">Strongest community pipeline we built on</text>
+    </g>
+    <g id="line2d_22">
+     <path d="M 246.8575 227.381008 
+L 255.3575 227.381008 
+L 255.3575 227.381008 
+L 263.8575 227.381008 
+L 263.8575 227.381008 
+" style="fill: none; stroke: #00b894; stroke-width: 2; stroke-linecap: square"/>
+    </g>
+    <g id="text_21">
+     <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #191919" x="270.6575" y="230.356008" transform="rotate(-0 270.6575 230.356008)">Our best so far, private split (unseen at the time)</text>
     </g>
    </g>
   </g>

@@ -30,8 +30,9 @@ Fig. 3 and Table 1 of the README pair each base with our configurations on it. I
 - **The same-formula overlay and MIST re-sorting** (Sections 3 and 4) added +0.004 on C4 and C5 and +0.007 on C6, and cost
   0.003 on C7.
 - **The isomer swap rules judged by GLACIER** (Section 4) added +0.004 to +0.008 on seven pipelines from C8 to C15.
-- **On C16 and C17 nothing we added changed the score.** Both bases already contain a neural rank-1 swap and, in C17, a
-  twelve-scorer fusion of ranks 2 to 25 that keeps rank 1 fixed; the lists left for our rules to correct were few.
+- **On C16 and C17 nothing we added changed the public score.** Both bases already contain a neural rank-1 swap and, in C17,
+  a twelve-scorer fusion of ranks 2 to 25 that keeps rank 1 fixed, so the lists left for our rules to correct were few.
+  On the private split the same components were worth +0.014, which no measurement available at the time could see.
 
 ## Components for the last two bases
 
@@ -50,7 +51,17 @@ threshold chosen on unseen molecules in Section 7. It scored 0.531 against 0.532
 ## Reference configuration
 
 The configuration selected as final is C17 with, in order after its fusion cell: arm b of the neural swap, the twelve-scorer
-unanimity swap at rank 2 (`U12_DEPTH = 2`), and the GLACIER swap rules `E:gl, O:gl > 0.1`. It scored 0.532 on the scored
-part of the hidden test set, the same as C17 unchanged. It is rebuilt from a pulled copy of C17 with the commands in
+unanimity swap at rank 2 (`U12_DEPTH = 2`), and the GLACIER swap rules `E:gl, O:gl > 0.1`. It scored 0.532 public, the same
+as C17 unchanged, and 0.384 private against C17's 0.370.
+
+The components compose almost additively on the private split, which is the only place their effect is visible:
+
+| Configuration on C17 | Public | Private |
+|---|---|---|
+| C17 verbatim | 0.532 | 0.370 |
+| + arm b after the fusion, + GLACIER swaps | 0.532 | 0.377 |
+| + twelve-scorer unanimity swap at rank 2 | 0.532 | 0.378 |
+| both (selected) | 0.532 | 0.384 |
+| arm b uncapped at fused margin >= 1.25 (not selected) | 0.531 | 0.386 | It is rebuilt from a pulled copy of C17 with the commands in
 [`integration/README.md`](../src/casmi_research/integration/README.md); the notebook it produces was not re-run from this
 repository.

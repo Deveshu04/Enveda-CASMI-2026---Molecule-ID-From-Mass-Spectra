@@ -63,8 +63,13 @@ uncapped rule scored 0.531 against 0.532 for the same pipeline with the 15-list 
 ![Figure 5](../figures/fig5_threshold.png)
 
 At a margin of 1.25 the benchmark estimated +1.86 on the timsTOF set and +0.67 on natural products, with no right leader
-displaced among the 208 Enveda molecules. On the hidden test set the uncapped rule at that margin scored 0.531, against 0.532
-for the same pipeline with the cap: the net effect on the scored molecules was negative. The benchmark counted rank-1 gains and
+displaced among the 208 Enveda molecules. On the public split the uncapped rule scored 0.531 against 0.532 for the same
+pipeline with the cap, so we read the benchmark as having failed to transfer and did not select it.
+
+**The private split says the benchmark was right.** The uncapped rule scored 0.386 there against 0.384 for the capped
+version we selected, making it the best of all 166 submissions we made. A 0.001 difference on about 130 public molecules
+overruled a 208-molecule measurement on structures the scorers had never seen, and it was the 0.001 that was noise. The
+benchmark counted rank-1 gains and
 losses only, so it could not see an answer pushed from rank 2 to rank 3, and its molecules differ from the hidden set in
 chemistry and in the scorers' seeds. A benchmark on unseen training molecules is necessary for honest selection here, but it
 was not sufficient: the same gap between offline and hidden-set results appeared for the fine-tuned simulators (Section 4).
