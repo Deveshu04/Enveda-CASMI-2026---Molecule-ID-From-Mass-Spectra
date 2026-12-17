@@ -43,12 +43,11 @@ Every score in this repository is MRR@25 of a complete notebook run on the chall
   one molecule shifting a rank or two.
 - the **private split**, the remaining 69%, revealed only after the deadline.
 
-`results/progression.csv` carries both for every configuration we ran. The private ranking was still provisional when these
-numbers were taken: the scores themselves are final, and only positions can move, if a team is removed for a rules
-violation.
+`results/progression.csv` carries both for every configuration we ran. These are the final standings, published after the
+organisers verified the results.
 
-The two splits disagree sharply at the top. Our selected configuration scored 0.532 public and 0.384 private, 293rd of 7,425
-teams. The components we added to it were worth nothing on the public split and +0.014 on the private one, and our own
+The two splits disagree sharply at the top. Our selected configuration scored 0.532 public and 0.384 private, 285th of
+7,275 teams. The components we added to it were worth nothing on the public split and +0.014 on the private one, and our own
 pipeline, abandoned at 0.373 public, scored 0.364 private against 0.370 for the stack that replaced it (Fig. 2, Fig. 7).
 Everything below that was measured on the public split should be read with that in mind.
 

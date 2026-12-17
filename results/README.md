@@ -16,6 +16,5 @@ only: no spectra, structures or molecule identifiers from the challenge data.
 
 Scores are MRR@25 on the CASMI 2026 hidden test set, rounded to three decimals. The public split is about 31% of that set
 (roughly 130 molecules) and was the only one visible during the competition; the private split is the remaining 69% and was
-revealed at the end. The private ranking was still provisional when these were taken, so the scores are final but positions
-may move if a team is removed for a rules violation. The rank composition used in the benchmark weights (about 62 right
+revealed at the end. Both are final. The rank composition used in the benchmark weights (about 62 right
 leaders and 8 answers at rank 2 per 127 molecules) was estimated from diagnostic evaluations on the public split.

@@ -11,7 +11,7 @@ any database. This repository documents eleven weeks of work on that problem in 
 on the hidden test set), contrastive spectrum–structure encoders, re-scoring of same-formula isomers with spectrum simulators,
 an isomer re-judge ranker trained only on molecules its models never saw, a benchmark of rank-1 swap rules on unseen
 molecules, and the A100 campaign system that trained the models. The final configuration scored **0.532 public and 0.384
-private** (293rd of 7,425 teams). The gap between those two numbers is the main result: our components were worth 0.000 on
+private**, 285th of 7,275 teams. The gap between those two numbers is the main result: our components were worth 0.000 on
 the public split and +0.014 on the private one, and the community's entire public climb from 0.487 to 0.532 was worth
 +0.012 private. Every score, Table 1 and every figure are drawn from the tables in [`results/`](results/README.md); offline
 measurements name the script that produced them. Negative results are reported with the positive ones.
@@ -133,8 +133,8 @@ privately, about three molecules of real difference with no public signal to dis
 our best private submission, which we did not select, are both in that column.
 
 Figures 4 and 5, the benchmark on unseen molecules, are in [Section 7](docs/07-unseen-molecule-benchmark.md). The private
-ranking was still provisional when these numbers were taken: the scores themselves are final, and only positions can move,
-if a team is removed for a rules violation.
+standings are final. During the organisers' verification 150 teams were removed from the competition, which moved this
+work from 293rd of 7,425 to 285th of 7,275 without any score changing.
 
 ## Repository layout
 
